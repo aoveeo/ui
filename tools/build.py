@@ -25,7 +25,7 @@ items = []
 for p in sorted(glob.glob('elements/*.html')):
     head, body = rd(p).split('\n', 1); num, title, group, note = [x.strip() for x in re.match(r'<!-- (.*) -->', head)[1].split('|', 3)]
     items.append((num, title, group, note, body.strip()))
-WIDE = {'Шапка-остров от 840', 'Подвал сайта', 'Карточка на большом экране', 'Карусель'}
+WIDE = {'Шапка-остров от 840', 'Подвал сайта', 'Карточка на большом экране', 'Карусель', 'QR-код: состояния'}
 groups = list(dict.fromkeys(i[2] for i in items)); order = ['Навигация', 'Кнопки и ссылки', 'Выбор', 'Ввод', 'Содержимое', 'Окна и сообщения', 'Состояния экрана']
 groups.sort(key=lambda g: order.index(g) if g in order else 99)
 
@@ -54,7 +54,7 @@ html{{background:#000;scroll-behavior:smooth;scroll-padding-top:24px}}body{{marg
 section[id^=g]{{margin-top:96px}}.d-nav{{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:24px;color:var(--ui-quiet)}}.d-nav a{{padding:8px 0}}.d-nav a:hover{{color:var(--ui-text)}}
 .d-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:64px 48px;margin-top:40px;align-items:start}}.d-wide{{grid-column:1/-1}}.d-item{{min-width:0}}
 .d-title{{display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;color:var(--ui-quiet);margin-bottom:20px!important}}.d-title b{{color:var(--ui-text)}}.d-copy{{margin-left:auto!important;font-size:14px!important;padding:6px 0!important;color:var(--ui-quiet)}}.d-copy:hover{{color:var(--ui-text)}}
-.d-show{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}}.d-show>:is(.ui-btn:not(.ui-wide),.ui-group,.ui-pop,.ui-load,.ui-ring,.ui-qr,.ui-txt){{justify-self:start}}.d-show>:is(.ui-choice,.ui-switch,.ui-line,.ui-acc){{margin-block:-4px}}.d-note{{display:block;margin-top:12px}}
+.d-show{{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}}.d-show>:is(.ui-btn:not(.ui-wide),.ui-group,.ui-pop,.ui-load,.ui-ring,.ui-txt){{justify-self:start}}.d-show>:is(.ui-choice,.ui-switch,.ui-line,.ui-acc){{margin-block:-4px}}.d-note{{display:block;margin-top:12px}}
 [data-files]{{margin-top:8px}}.d-18{{height:200px;border:1.5px solid var(--ui-edge);border-radius:44px}}.d-18>.ui-float{{position:absolute!important;right:14.5px;bottom:14.5px!important}}.d-60>.ui-cookie{{position:static;display:block!important}}.d-10{{min-height:56px}}@media (max-width:839.98px){{.d-10{{overflow-x:auto}}.d-10>.ui-island{{width:880px}}}}
 .d-colors{{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 8px}}.d-colors i{{display:block;height:72px;border-radius:24px;box-shadow:inset 0 0 0 1px #2c2c2f;margin-bottom:8px}}.d-colors b,.d-colors small{{display:block;font-size:14px;line-height:20px}}
 .d-icons{{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:24px 8px}}.d-icons div{{display:grid;justify-items:center;gap:8px}}

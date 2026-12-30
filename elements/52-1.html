@@ -1,0 +1,7 @@
+<!-- 52 | QR-код: состояния | Содержимое | Меняют из кода: UI.qr(элемент, { state: "scanned" }), "done" или "expired". Новый код: UI.qr(элемент, { text: "…" }). Кнопка «Обновить» даёт событие ui:renew -->
+<div class="ui-row" style="gap: 24px 16px; align-items: flex-start">
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60"><b style="font-size: 22px">A</b></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">С логотипом</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="scanned"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Отсканирован</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="done"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Вошли</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="expired"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Устарел</p></div>
+</div>

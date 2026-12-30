@@ -902,12 +902,26 @@ data-value ставит день, data-min и data-max ограничивают 
 </article>
 ```
 
-### 52. QR-код
+### 52. QR-код входа
 
-Здесь пример рисунка. Свой код кладут внутрь картинкой
+Код рисуется сам из data-qr. В середине замок: вместо него можно поставить логотип, <img src="logo.svg" alt="">. data-seconds задаёт, сколько код живёт; без него рамки нет
 
 ```html
-<div class="ui-qr"><img src="img/qr-example.svg" alt="QR-код"></div>
+<div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-label="QR-код для входа"><i class="ui-i" data-i="lock"></i></div>
+<div class="ui-qr-text"><h3>Вход по коду</h3><p>Наведите камеру телефона</p></div>
+```
+
+### 52. QR-код: состояния
+
+Меняют из кода: UI.qr(элемент, { state: "scanned" }), "done" или "expired". Новый код: UI.qr(элемент, { text: "…" }). Кнопка «Обновить» даёт событие ui:renew
+
+```html
+<div class="ui-row" style="gap: 24px 16px; align-items: flex-start">
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60"><b style="font-size: 22px">A</b></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">С логотипом</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="scanned"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Отсканирован</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="done"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Вошли</p></div>
+  <div style="width: 160px"><div class="ui-qr" data-qr="https://aoveeo.github.io/ui" data-seconds="60" data-state="expired"><i class="ui-i" data-i="lock"></i></div><p class="ui-quiet" style="text-align: center; margin-top: 12px">Устарел</p></div>
+</div>
 ```
 
 

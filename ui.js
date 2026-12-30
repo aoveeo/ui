@@ -1,6 +1,6 @@
 /* aoveeo-ui. Поведение элементов. Без зависимостей, один файл.
    Подключается обычным <script defer>. Новые элементы на странице подхватывает сам.
-   События: ui:change, ui:back, ui:step, ui:done, ui:refresh, ui:search, ui:cookie (все всплывают, данные в event.detail). */
+   События: ui:change, ui:back, ui:step, ui:done, ui:refresh, ui:search, ui:cookie, ui:expire, ui:renew (все всплывают, данные в event.detail). */
 (() => {
   if (typeof window === 'undefined' || window.UI) return;
   const doc = document;
@@ -205,12 +205,62 @@
     ['touchend', 'touchcancel'].forEach((n) => p.addEventListener(n, () => { if (y0 === null) return; p.classList.remove('is-drag'); y > 44 ? go() : set(0); y0 = null; })); p.ui = { go };
   };
 
+
+  /* ----- QR-код: рисует сам из data-qr, рамка отсчитывает data-seconds ----- */
+  const QRV = [0, [26, 13, 1], [44, 22, 1], [70, 18, 2], [100, 26, 2], [134, 18, 4], [172, 24, 4], [196, 18, 6], [242, 22, 6], [292, 20, 8], [346, 24, 8], [404, 28, 8], [466, 26, 10], [532, 24, 12], [581, 20, 16], [655, 30, 12]];
+  const QRA = [[], [], [18], [22], [26], [30], [34], [22, 38], [24, 42], [26, 46], [28, 50], [30, 54], [32, 58], [34, 62], [26, 46, 66], [26, 48, 70]];
+  const qrMatrix = (text) => {
+    const bytes = [...new TextEncoder().encode(text)]; let v = 2; const cap = (x) => QRV[x][0] - QRV[x][1] * QRV[x][2] - (x < 10 ? 2 : 3);
+    while (v < 15 && cap(v) < bytes.length) v++; if (cap(v) < bytes.length) throw new Error('QR: текст длиннее ' + cap(15) + ' байт');
+    const [total, ec, nb] = QRV[v], dataLen = total - ec * nb, bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8)); put(0, Math.min(4, dataLen * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; data.length < dataLen; p ^= 253) data.push(p);
+    const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = z << 1 ^ (z >> 7) * 285; z ^= (y >> i & 1) * x; } return z; };
+    const gen = Array(ec).fill(0); gen[ec - 1] = 1; for (let i = 0, r = 1; i < ec; i++, r = mul(r, 2)) for (let k = 0; k < ec; k++) gen[k] = mul(gen[k], r) ^ (gen[k + 1] || 0);
+    const short = Math.floor(total / nb), nShort = nb - total % nb, blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k += short - ec + (i < nShort ? 0 : 1)), r = Array(ec).fill(0); d.forEach((b) => { const f = b ^ r.shift(); r.push(0); gen.forEach((c, x) => { r[x] ^= mul(c, f); }); }); blocks.push([d, r]); }
+    const out = []; for (let i = 0; i <= short - ec; i++) blocks.forEach(([d]) => { if (i < d.length) out.push(d[i]); }); for (let i = 0; i < ec; i++) blocks.forEach(([, r]) => out.push(r[i]));
+    const n = v * 4 + 17, m = Array.from({ length: n }, () => Array(n).fill(0)), fix = Array.from({ length: n }, () => Array(n).fill(false)); const set = (x, y, b) => { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = b ? 1 : 0; fix[y][x] = true; } };
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([cx, cy]) => { for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(cx + x, cy + y, d !== 2 && d !== 4); } });
+    const al = v > 1 ? [6, ...QRA[v]] : []; al.forEach((cy, i) => al.forEach((cx, k) => { if ((i === 0 && k === 0) || (i === 0 && k === al.length - 1) || (i === al.length - 1 && k === 0)) return; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }));
+    const format = (mask) => { const d = 3 << 3 | mask; let r = d; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 0x537; const b = (d << 10 | r) ^ 0x5412, g = (i) => b >> i & 1; for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i)); for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, 1); };
+    format(0); if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 0x1F25; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, b >> i & 1); set(c, a, b >> i & 1); } }
+    let i = 0; for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) === 0 ? n - 1 - k : k; if (!fix[y][x] && i < out.length * 8) { m[y][x] = out[i >> 3] >> 7 - (i & 7) & 1; i++; } } }
+    const F = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+    const flip = (k) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fix[y][x] && F[k](x, y) === 0) m[y][x] ^= 1; };
+    const score = () => { let s = 0, dark = 0; for (const t of [0, 1]) for (let y = 0; y < n; y++) { let l = ''; for (let x = 0; x < n; x++) l += t ? m[x][y] : m[y][x]; (l.match(/0{5,}|1{5,}/g) || []).forEach((r) => { s += r.length - 2; }); for (let x = 0; x < n - 10; x++) { const p = l.slice(x, x + 11); if (p === '10111010000' || p === '00001011101') s += 40; } } for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { dark += m[y][x]; if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) s += 3; } return s + Math.floor(Math.abs(dark / n / n * 20 - 10)) * 10; };
+    let best = 0, low1 = Infinity; for (let k = 0; k < 8; k++) { flip(k); format(k); const s = score(); if (s < low1) { low1 = s; best = k; } flip(k); } flip(best); format(best); return m;
+  };
+  const SVG = 'http://www.w3.org/2000/svg'; const shape = (p, x, y, w, r, cls) => { const e = doc.createElementNS(SVG, 'rect'); Object.entries({ x, y, width: w, height: w, rx: r }).forEach(([k, v]) => e.setAttribute(k, +v.toFixed(2))); if (cls) e.setAttribute('class', cls); p.append(e); return e; };
+  const QRT = { scanned: ['Код отсканирован', 'Подтвердите вход на телефоне'], done: ['Вход выполнен', 'Можно продолжать'], expired: ['Код устарел', 'Обновите его, чтобы войти'] };
+  const qrDraw = (q) => {
+    const own = $(':scope > :not(svg,.ui-qr-done,.ui-qr-new)', q), m = qrMatrix(q.dataset.qr), n = m.length, framed = Number(q.dataset.seconds) > 0, side = framed ? 256 : 288, off = (336 - side) / 2, u = side / n, half = own ? Math.max(3, Math.round(n * .1)) : 0, c = (n - 1) / 2;
+    $$(':scope > svg', q).forEach((x) => x.remove()); const s = doc.createElementNS(SVG, 'svg'), code = doc.createElementNS(SVG, 'g'), eye = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+    s.setAttribute('viewBox', '0 0 336 336'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', q.dataset.label || 'QR-код'); code.setAttribute('class', 'ui-qr-code'); s.append(code);
+    m.forEach((r, y) => r.forEach((b, x) => { if (b && !eye(x, y) && !(own && Math.abs(x - c) <= half && Math.abs(y - c) <= half)) shape(code, off + (x + .08) * u, off + (y + .08) * u, .84 * u, .28 * u); }));
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([x, y]) => { const o = shape(code, off + (x + .5) * u, off + (y + .5) * u, 6 * u, 1.9 * u, 'ui-qr-eye'); o.style.strokeWidth = u; shape(code, off + (x + 2) * u, off + (y + 2) * u, 3 * u, u); });
+    q.style.setProperty('--ui-qr-in', (2 * half + 1) * u / 336 * 74 + '%');
+    if (framed) { const g = doc.createElementNS(SVG, 'g'); g.setAttribute('class', 'ui-qr-time'); const R = 52, a = 325, st = a - 2 * R, arc = Math.PI * R / 2, len = 4 * (st + arc); for (let i = 0; i < 60; i++) { let d = (st / 2 + len * i / 60) % len, k = 0, x, y; for (; ; k++) { if (d < st) { x = R + d; y = 0; break; } d -= st; if (d < arc) { x = a - R + R * Math.sin(d / R); y = R - R * Math.cos(d / R); break; } d -= arc; } for (; k > 0; k--) [x, y] = [a - y, x]; shape(g, x + 1, y + 1, 9, 3); } s.append(g); }
+    q.prepend(s); if (!$('.ui-qr-done', q)) { const d = icon('check'); d.classList.add('ui-qr-done'); const b = el('button', 'ui-btn ui-qr-new', 'Обновить'); b.type = 'button'; b.onclick = () => { if (send(q, 'renew', { set: (t) => qrSet(q, { text: t }) })) qrSet(q, {}); }; q.append(d, b); }
+  };
+  const qrTick = (q) => {
+    const all = Number(q.dataset.seconds), st = q.dataset.state || 'wait'; if (!(all > 0) || st === 'done' || st === 'expired') return;
+    const left = Math.max(0, (q.ui.end - Date.now()) / 1000), on = Math.ceil(left / all * 60 - .001); $$('.ui-qr-time > rect', q).forEach((r, i) => r.classList.toggle('is-off', i < 60 - on)); if (left <= 0) { qrState(q, 'expired'); send(q, 'expire', {}); }
+  };
+  const qrState = (q, state) => { q.dataset.state = state; const t = q.nextElementSibling; if (t?.classList.contains('ui-qr-text')) { const [h, p] = t.children; q.ui.text = q.ui.text || [h.textContent, p?.textContent]; const x = QRT[state] || q.ui.text; h.textContent = x[0]; if (p) p.textContent = x[1]; } $$('.ui-qr-time > rect', q).forEach((r) => r.classList.toggle('is-off', state === 'expired')); };
+  const qrSet = (q, { text, seconds, state } = {}) => {
+    if (text) q.dataset.qr = text; if (seconds != null) q.dataset.seconds = seconds; if (text || seconds != null || !q.ui) { q.ui = q.ui || {}; qrDraw(q); }
+    if (state && state !== 'wait') return qrState(q, state); q.ui.end = Date.now() + Number(q.dataset.seconds || 0) * 1000; qrState(q, 'wait'); qrTick(q);
+  };
+  const qrStart = (q) => { qrSet(q, { state: q.dataset.state }); if (Number(q.dataset.seconds) > 0) { if (!q.ui.end) q.ui.end = Date.now() + Number(q.dataset.seconds) * 1000; const t = setInterval(() => { if (!q.isConnected) return clearInterval(t); qrTick(q); }, 250); } };
+
   /* ----- подготовка элементов, которым нужны знаки или числа ----- */
   const START = {
     '.ui-count': (c) => { c.dataset.value = c.dataset.value || $('input', c)?.value || $('b', c).textContent; paintCount(c); },
     '.ui-slider': paintSlider, '[data-secret]': paintSecret, '[data-code]': paintCode,
     '[data-keypad]': (k) => { k.ui = ''; const g = el('div', 'ui-keys'); [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'del'].forEach((d) => { if (d === '') return g.append(el('span')); const b = el('button', '', d === 'del' ? null : d); b.type = 'button'; b.dataset.key = d; if (d === 'del') { b.setAttribute('aria-label', 'Стереть'); b.append(icon('erase')); } g.append(b); }); if (!$('.ui-dots', k)) k.prepend(el('div', 'ui-dots')); k.append(g); paintKeys(k); },
-    '[data-calendar]': calendar, '[data-pull]': pull,
+    '[data-calendar]': calendar, '[data-pull]': pull, '[data-qr]': qrStart,
     '[data-select]': (s) => { const o = $('[aria-selected=true]', s); if (o) pick(s, o, true); },
     '[data-suggest]': (s) => { s.ui = $$('.ui-list .ui-opt', s).map((o) => o.textContent.trim()); },
     '.ui-table[data-rows] tbody tr': (r) => { r.tabIndex = 0; },
@@ -238,6 +288,8 @@
     },
     open: (id) => doc.getElementById(id)?.showModal(), close: (id) => doc.getElementById(id)?.close(),
     set: (node, value) => { const c = node.matches('.ui-count') ? node : $('.ui-count', node); if (c) setCount(c, value); else if (node.matches('[data-calendar]')) { node.dataset.value = value; delete node.dataset.view; calendar(node); } else if (node.matches('[data-phone]')) { node.ui.d = digits(value); node.ui.c = findCountry(node.ui.d, null); paintPhone(node); } else { const i = $('input', node); if (i) setInput(i, value); } },
+    /* UI.qr(элемент, { text, seconds, state: 'wait' | 'scanned' | 'done' | 'expired' }) */
+    qr: qrSet,
     refresh: (node) => node.ui?.go?.(), island: (node, name) => island(node, name),
     cookie: () => { try { return localStorage.getItem('ui-cookie'); } catch { return null; } },
     icon, start,
