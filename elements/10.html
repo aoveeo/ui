@@ -1,0 +1,36 @@
+<!-- 10 | Шапка-остров от 840 | Навигация | Чтобы остров стоял поверх страницы, добавьте класс ui-fixed, а на body класс ui-has-island. От 840 он появляется сам, нижнее меню скрывается -->
+<header class="ui-island" data-island>
+  <div class="ui-island-shade"></div>
+  <div class="ui-island-bar">
+    <a class="ui-logo" href="#">Название</a>
+    <nav class="ui-island-links" aria-label="Меню сайта">
+      <a href="#">Главная</a>
+      <button type="button" data-panel="sections" aria-expanded="false">Разделы</button>
+      <a href="#">О нас</a><a href="#">Помощь</a><a href="#">Контакты</a>
+    </nav>
+    <label class="ui-island-search"><i class="ui-i ui-i--s" data-i="search"></i><input type="search" placeholder="Найти" aria-label="Поиск по сайту"><button type="button" data-panel-close aria-label="Закрыть поиск"><i class="ui-i ui-i--s" data-i="close"></i></button></label>
+    <div class="ui-island-icons">
+      <button type="button" data-panel="search" aria-expanded="false" aria-label="Поиск"><i class="ui-i ui-i--s" data-i="search"></i></button>
+      <a href="#" aria-label="Избранное"><i class="ui-i ui-i--s" data-i="heart"></i></a>
+      <a href="#" aria-label="Профиль"><i class="ui-i ui-i--s" data-i="user"></i></a>
+    </div>
+  </div>
+  <div class="ui-island-panel" data-name="sections">
+    <div class="ui-sections">
+      <a class="ui-section-main" href="#"><span class="ui-ph"></span><span><span><b>Название</b><small>Главное</small></span><i class="ui-i ui-i--s" data-i="next"></i></span></a>
+      <div><a class="ui-section" href="#"><b>Первый раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Второй раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Третий раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Четвёртый раздел</b><small>Подробности</small><span class="ui-ph"></span></a></div>
+    </div>
+    <nav class="ui-links" aria-label="Быстрые ссылки"><a href="#">Первая ссылка</a><a href="#">Вторая ссылка</a><a href="#">Третья ссылка</a><a href="#">Все разделы <i class="ui-i ui-i--s" data-i="next"></i></a></nav>
+  </div>
+  <div class="ui-island-panel" data-name="search">
+    <div class="ui-find">
+      <div><small>Часто ищут</small><a href="#">первый раздел</a><a href="#">помощь</a><a href="#">контакты</a></div>
+      <div><small>Нашли</small>
+        <a href="#" data-text="Первая запись"><span class="ui-photo"></span><span>Первая запись<small>Подробности</small></span></a>
+        <a href="#" data-text="Подробная запись"><span class="ui-photo"></span><span>Подробная запись<small>Подробности</small></span></a>
+        <a href="#" data-text="Последняя запись"><span class="ui-photo"></span><span>Последняя запись<small>Подробности</small></span></a>
+        <p class="ui-none ui-quiet" hidden>Ничего не нашли. Попробуйте другое слово</p>
+      </div>
+    </div>
+  </div>
+</header>

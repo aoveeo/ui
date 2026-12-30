@@ -1,0 +1,15 @@
+<!-- 4 | Вкладки и сегменты | Навигация | Один вид: открывает раздел или меняет показ -->
+<div class="ui-tabs" data-one role="tablist" aria-label="Записи">
+  <button type="button" role="tab" aria-selected="true" aria-controls="tab-1">Все</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="tab-2">Новые</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="tab-3">Готовые</button>
+</div>
+<div id="tab-1" role="tabpanel"><div class="ui-line">Первая запись<i>Сегодня</i></div></div>
+<div id="tab-2" role="tabpanel" hidden><div class="ui-line">Новая запись<i>Сейчас</i></div></div>
+<div id="tab-3" role="tabpanel" hidden><div class="ui-line">Готовая запись<i>Вчера</i></div></div>
+
+<div class="ui-tabs" data-one role="group" aria-label="Период">
+  <button type="button" aria-pressed="false">Неделя</button>
+  <button type="button" aria-pressed="true">Месяц</button>
+  <button type="button" aria-pressed="false">Год</button>
+</div>

@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>aoveeo-ui: библиотека элементов</title>
+<link rel="stylesheet" href="aoveeo-ui.css"><script defer src="aoveeo-ui.js"></script>
+<style>
+/* только для этой витрины */
+html{background:#000;scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0}main{padding-block:48px 96px}
+section[id^=g]{margin-top:96px}.d-nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:24px;color:var(--ui-quiet)}.d-nav a{padding:8px 0}.d-nav a:hover{color:var(--ui-text)}
+.d-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:64px 48px;margin-top:40px;align-items:start}.d-wide{grid-column:1/-1}.d-item{min-width:0}
+.d-title{display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;color:var(--ui-quiet);margin-bottom:20px!important}.d-title b{color:var(--ui-text)}.d-copy{margin-left:auto!important;font-size:14px!important;padding:6px 0!important;color:var(--ui-quiet)}.d-copy:hover{color:var(--ui-text)}
+.d-show{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;position:relative}.d-show>:is(.ui-btn:not(.ui-wide),.ui-group,.ui-pop,.ui-load,.ui-ring,.ui-qr,.ui-txt){justify-self:start}.d-show>:is(.ui-choice,.ui-switch,.ui-line,.ui-acc){margin-block:-4px}.d-note{display:block;margin-top:12px}
+[data-files]{margin-top:8px}.d-18{height:200px;border:1.5px solid var(--ui-edge);border-radius:44px}.d-18>.ui-float{position:absolute!important;right:14.5px;bottom:14.5px!important}.d-60>.ui-cookie{position:static;display:block!important}.d-10{min-height:56px}@media (max-width:839.98px){.d-10{overflow-x:auto}.d-10>.ui-island{width:880px}}
+.d-colors{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 8px}.d-colors i{display:block;height:72px;border-radius:24px;box-shadow:inset 0 0 0 1px #2c2c2f;margin-bottom:8px}.d-colors b,.d-colors small{display:block;font-size:14px;line-height:20px}
+.d-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:24px 8px}.d-icons div{display:grid;justify-items:center;gap:8px}
+</style>
+</head>
+<body class="ui">
+<a class="ui-btn ui-skip" href="#main">Перейти к содержимому</a>
+<main class="ui-page" id="main">
+<h1 class="ui-h1">aoveeo-ui</h1><p class="ui-quiet">Элементы для любого проекта. Нажмите «Код» у нужного и вставьте его к себе.</p>
+<nav class="d-nav" aria-label="Разделы"><a href="#g0">Основы</a><a href="#g1">Навигация</a><a href="#g2">Кнопки и ссылки</a><a href="#g3">Выбор</a><a href="#g4">Ввод</a><a href="#g5">Содержимое</a><a href="#g6">Окна и сообщения</a><a href="#g7">Состояния экрана</a></nav>
+<section id="g0"><h2 class="ui-h1">Основы</h2><div class="d-grid"><div class="d-item d-wide"><div class="d-colors"><div><i style="background: var(--ui-bg)"></i><b>Фон</b><small>--ui-bg<br>#000</small></div><div><i style="background: var(--ui-tone)"></i><b>Кнопка, плашка</b><small>--ui-tone<br>#141415</small></div><div><i style="background: var(--ui-edge)"></i><b>Край окна, нажато</b><small>--ui-edge<br>#242426</small></div><div><i style="background: var(--ui-blank)"></i><b>Не заполнено</b><small>--ui-blank<br>#343437</small></div><div><i style="background: var(--ui-line)"></i><b>Обводка поля</b><small>--ui-line<br>#5c5c60</small></div><div><i style="background: var(--ui-text)"></i><b>Главное</b><small>--ui-text<br>#fff</small></div><div><i style="background: var(--ui-quiet)"></i><b>Тихое</b><small>--ui-quiet<br>#a8a7ad</small></div><div><i style="background: var(--ui-off)"></i><b>Недоступно</b><small>--ui-off<br>#6a6a6e</small></div><div><i style="background: var(--ui-ok)"></i><b>Готово</b><small>--ui-ok<br>#5fcf7c</small></div><div><i style="background: var(--ui-bad)"></i><b>Ошибка</b><small>--ui-bad<br>#ff6f6b</small></div><div><i style="background: var(--ui-photo)"></i><b>Фон под фото</b><small>--ui-photo<br>#d9d7d3</small></div></div></div><div class="d-item d-wide"><p class="d-title">Иконки: имя пишут в data-i</p><div class="d-icons"><div><i class="ui-i" data-i="back"></i><small>back</small></div><div><i class="ui-i" data-i="bag"></i><small>bag</small></div><div><i class="ui-i" data-i="bell"></i><small>bell</small></div><div><i class="ui-i" data-i="calendar"></i><small>calendar</small></div><div><i class="ui-i" data-i="camera"></i><small>camera</small></div><div><i class="ui-i" data-i="card"></i><small>card</small></div><div><i class="ui-i" data-i="chat"></i><small>chat</small></div><div><i class="ui-i" data-i="check"></i><small>check</small></div><div><i class="ui-i" data-i="clock"></i><small>clock</small></div><div><i class="ui-i" data-i="close"></i><small>close</small></div><div><i class="ui-i" data-i="copy"></i><small>copy</small></div><div><i class="ui-i" data-i="down"></i><small>down</small></div><div><i class="ui-i" data-i="download"></i><small>download</small></div><div><i class="ui-i" data-i="edit"></i><small>edit</small></div><div><i class="ui-i" data-i="erase"></i><small>erase</small></div><div><i class="ui-i" data-i="exit"></i><small>exit</small></div><div><i class="ui-i" data-i="eye"></i><small>eye</small></div><div><i class="ui-i" data-i="eyeoff"></i><small>eyeoff</small></div><div><i class="ui-i" data-i="file"></i><small>file</small></div><div><i class="ui-i" data-i="filter"></i><small>filter</small></div><div><i class="ui-i" data-i="gift"></i><small>gift</small></div><div><i class="ui-i" data-i="globe"></i><small>globe</small></div><div><i class="ui-i" data-i="heart"></i><small>heart</small></div><div><i class="ui-i" data-i="home"></i><small>home</small></div><div><i class="ui-i" data-i="image"></i><small>image</small></div><div><i class="ui-i" data-i="info"></i><small>info</small></div><div><i class="ui-i" data-i="link"></i><small>link</small></div><div><i class="ui-i" data-i="lock"></i><small>lock</small></div><div><i class="ui-i" data-i="mic"></i><small>mic</small></div><div><i class="ui-i" data-i="minus"></i><small>minus</small></div><div><i class="ui-i" data-i="more"></i><small>more</small></div><div><i class="ui-i" data-i="next"></i><small>next</small></div><div><i class="ui-i" data-i="people"></i><small>people</small></div><div><i class="ui-i" data-i="phone"></i><small>phone</small></div><div><i class="ui-i" data-i="pin"></i><small>pin</small></div><div><i class="ui-i" data-i="play"></i><small>play</small></div><div><i class="ui-i" data-i="plus"></i><small>plus</small></div><div><i class="ui-i" data-i="qr"></i><small>qr</small></div><div><i class="ui-i" data-i="refresh"></i><small>refresh</small></div><div><i class="ui-i" data-i="search"></i><small>search</small></div><div><i class="ui-i" data-i="settings"></i><small>settings</small></div><div><i class="ui-i" data-i="share"></i><small>share</small></div><div><i class="ui-i" data-i="spark"></i><small>spark</small></div><div><i class="ui-i" data-i="star"></i><small>star</small></div><div><i class="ui-i" data-i="trash"></i><small>trash</small></div><div><i class="ui-i" data-i="truck"></i><small>truck</small></div><div><i class="ui-i" data-i="upload"></i><small>upload</small></div><div><i class="ui-i" data-i="user"></i><small>user</small></div><div><i class="ui-i" data-i="wallet"></i><small>wallet</small></div><div><i class="ui-i" data-i="warn"></i><small>warn</small></div></div></div></div></section><section id="g1"><h2 class="ui-h1">Навигация</h2><div class="d-grid"><div class="d-item" id="e1"><p class="d-title"><b>1</b>Меню навигации<button type="button" class="d-copy">Код</button></p><div class="d-show d-1"><nav class="ui-bar" data-one aria-label="Меню">
+  <button type="button" data-value="home" aria-label="Главная"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="home"></i></button>
+  <button type="button" data-value="bag" aria-label="Корзина" aria-current="page" class="is-inside"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="bag"></i></button>
+  <button type="button" data-value="spark" aria-label="Помощник"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="spark"></i></button>
+  <button type="button" data-value="user" aria-label="Профиль"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="user"></i></button>
+  <button type="button" data-value="more" aria-label="Ещё"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="more"></i></button>
+</nav></div><small class="d-note">Чтобы прижать к низу телефона, добавьте класс ui-fixed, а на body класс ui-has-bar. На втором экране раздела поставьте кнопке класс is-inside: появится стрелка. Нажатие на неё даёт событие ui:back</small><textarea class="d-src" hidden>&lt;nav class=&quot;ui-bar&quot; data-one aria-label=&quot;Меню&quot;&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;home&quot; aria-label=&quot;Главная&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;home&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;bag&quot; aria-label=&quot;Корзина&quot; aria-current=&quot;page&quot; class=&quot;is-inside&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bag&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;spark&quot; aria-label=&quot;Помощник&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;spark&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;user&quot; aria-label=&quot;Профиль&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;more&quot; aria-label=&quot;Ещё&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;more&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/nav&gt;</textarea></div><div class="d-item" id="e2"><p class="d-title"><b>2</b>Меню: два вида<button type="button" class="d-copy">Код</button></p><div class="d-show d-2"><nav class="ui-bar" aria-label="Начало раздела">
+  <a href="#" aria-label="Главная"><i class="ui-i" data-i="home"></i></a>
+  <a href="#" aria-current="page" aria-label="Корзина"><i class="ui-i" data-i="bag"></i></a>
+  <a href="#" aria-label="Помощник"><i class="ui-i" data-i="spark"></i></a>
+  <a href="#" aria-label="Профиль"><i class="ui-i" data-i="user"></i></a>
+  <a href="#" aria-label="Ещё"><i class="ui-i" data-i="more"></i></a>
+</nav>
+<nav class="ui-bar" aria-label="Внутри раздела">
+  <a href="#" aria-label="Главная"><i class="ui-i" data-i="home"></i></a>
+  <a href="#" aria-current="page" class="is-inside" aria-label="Корзина"><i class="ui-i ui-back" data-i="back"></i><i class="ui-i" data-i="bag"></i></a>
+  <a href="#" aria-label="Помощник"><i class="ui-i" data-i="spark"></i></a>
+  <a href="#" aria-label="Профиль"><i class="ui-i" data-i="user"></i></a>
+  <a href="#" aria-label="Ещё"><i class="ui-i" data-i="more"></i></a>
+</nav></div><small class="d-note">Сверху начало раздела, снизу второй экран</small><textarea class="d-src" hidden>&lt;nav class=&quot;ui-bar&quot; aria-label=&quot;Начало раздела&quot;&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Главная&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;home&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-current=&quot;page&quot; aria-label=&quot;Корзина&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bag&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Помощник&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;spark&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Профиль&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Ещё&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;more&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+&lt;/nav&gt;
+&lt;nav class=&quot;ui-bar&quot; aria-label=&quot;Внутри раздела&quot;&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Главная&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;home&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-current=&quot;page&quot; class=&quot;is-inside&quot; aria-label=&quot;Корзина&quot;&gt;&lt;i class=&quot;ui-i ui-back&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bag&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Помощник&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;spark&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Профиль&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Ещё&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;more&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+&lt;/nav&gt;</textarea></div><div class="d-item" id="e3"><p class="d-title"><b>3</b>Меню телефона с числом<button type="button" class="d-copy">Код</button></p><div class="d-show d-3"><nav class="ui-bar" aria-label="Меню">
+  <a href="#" aria-current="page" aria-label="Главная"><i class="ui-i" data-i="home"></i></a>
+  <a href="#" aria-label="Поиск"><i class="ui-i" data-i="search"></i></a>
+  <a href="#" aria-label="Корзина, 2"><i class="ui-i" data-i="bag"></i><sup class="ui-num">2</sup></a>
+  <a href="#" aria-label="Избранное"><i class="ui-i" data-i="heart"></i></a>
+  <a href="#" aria-label="Профиль"><i class="ui-i" data-i="user"></i></a>
+</nav></div><small class="d-note">Шапки на телефоне нет: логотип стоит вверху страницы и уезжает при прокрутке</small><textarea class="d-src" hidden>&lt;nav class=&quot;ui-bar&quot; aria-label=&quot;Меню&quot;&gt;
+  &lt;a href=&quot;#&quot; aria-current=&quot;page&quot; aria-label=&quot;Главная&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;home&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Поиск&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;search&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Корзина, 2&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bag&quot;&gt;&lt;/i&gt;&lt;sup class=&quot;ui-num&quot;&gt;2&lt;/sup&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Профиль&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+&lt;/nav&gt;</textarea></div><div class="d-item" id="e4"><p class="d-title"><b>4</b>Вкладки и сегменты<button type="button" class="d-copy">Код</button></p><div class="d-show d-4"><div class="ui-tabs" data-one role="tablist" aria-label="Записи">
+  <button type="button" role="tab" aria-selected="true" aria-controls="tab-1">Все</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="tab-2">Новые</button>
+  <button type="button" role="tab" aria-selected="false" aria-controls="tab-3">Готовые</button>
+</div>
+<div id="tab-1" role="tabpanel"><div class="ui-line">Первая запись<i>Сегодня</i></div></div>
+<div id="tab-2" role="tabpanel" hidden><div class="ui-line">Новая запись<i>Сейчас</i></div></div>
+<div id="tab-3" role="tabpanel" hidden><div class="ui-line">Готовая запись<i>Вчера</i></div></div>
+
+<div class="ui-tabs" data-one role="group" aria-label="Период">
+  <button type="button" aria-pressed="false">Неделя</button>
+  <button type="button" aria-pressed="true">Месяц</button>
+  <button type="button" aria-pressed="false">Год</button>
+</div></div><small class="d-note">Один вид: открывает раздел или меняет показ</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-tabs&quot; data-one role=&quot;tablist&quot; aria-label=&quot;Записи&quot;&gt;
+  &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;tab-1&quot;&gt;Все&lt;/button&gt;
+  &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;tab-2&quot;&gt;Новые&lt;/button&gt;
+  &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;tab-3&quot;&gt;Готовые&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id=&quot;tab-1&quot; role=&quot;tabpanel&quot;&gt;&lt;div class=&quot;ui-line&quot;&gt;Первая запись&lt;i&gt;Сегодня&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;tab-2&quot; role=&quot;tabpanel&quot; hidden&gt;&lt;div class=&quot;ui-line&quot;&gt;Новая запись&lt;i&gt;Сейчас&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;tab-3&quot; role=&quot;tabpanel&quot; hidden&gt;&lt;div class=&quot;ui-line&quot;&gt;Готовая запись&lt;i&gt;Вчера&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;div class=&quot;ui-tabs&quot; data-one role=&quot;group&quot; aria-label=&quot;Период&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Неделя&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Месяц&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Год&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e5"><p class="d-title"><b>5</b>Боковое меню<button type="button" class="d-copy">Код</button></p><div class="d-show d-5"><nav class="ui-side" data-one aria-label="Профиль">
+  <button type="button" aria-current="page"><i class="ui-i" data-i="bag"></i>Заказы</button>
+  <button type="button"><i class="ui-i" data-i="heart"></i>Избранное</button>
+  <button type="button"><i class="ui-i" data-i="bell"></i>Уведомления</button>
+  <button type="button"><i class="ui-i" data-i="settings"></i>Настройки</button>
+</nav></div><textarea class="d-src" hidden>&lt;nav class=&quot;ui-side&quot; data-one aria-label=&quot;Профиль&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-current=&quot;page&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bag&quot;&gt;&lt;/i&gt;Заказы&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;Избранное&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bell&quot;&gt;&lt;/i&gt;Уведомления&lt;/button&gt;
+  &lt;button type=&quot;button&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;settings&quot;&gt;&lt;/i&gt;Настройки&lt;/button&gt;
+&lt;/nav&gt;</textarea></div><div class="d-item" id="e6"><p class="d-title"><b>6</b>Хлебные крошки<button type="button" class="d-copy">Код</button></p><div class="d-show d-6"><nav class="ui-path" aria-label="Путь">
+  <a href="#">Главная</a><i class="ui-i ui-i--s" data-i="next"></i><a href="#">Раздел</a><i class="ui-i ui-i--s" data-i="next"></i><span aria-current="page">Страница</span>
+</nav></div><textarea class="d-src" hidden>&lt;nav class=&quot;ui-path&quot; aria-label=&quot;Путь&quot;&gt;
+  &lt;a href=&quot;#&quot;&gt;Главная&lt;/a&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;a href=&quot;#&quot;&gt;Раздел&lt;/a&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;span aria-current=&quot;page&quot;&gt;Страница&lt;/span&gt;
+&lt;/nav&gt;</textarea></div><div class="d-item" id="e7"><p class="d-title"><b>7</b>Страницы<button type="button" class="d-copy">Код</button></p><div class="d-show d-7"><nav class="ui-pages" aria-label="Страницы">
+  <a href="#" aria-label="Предыдущая"><i class="ui-i ui-i--s" data-i="back"></i></a>
+  <a href="#">1</a><a href="#" aria-current="page">2</a><a href="#">3</a><a href="#">4</a>
+  <a href="#" aria-label="Следующая"><i class="ui-i ui-i--s" data-i="next"></i></a>
+</nav>
+<button type="button" class="ui-btn ui-wide">Показать ещё</button></div><textarea class="d-src" hidden>&lt;nav class=&quot;ui-pages&quot; aria-label=&quot;Страницы&quot;&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Предыдущая&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;a href=&quot;#&quot;&gt;1&lt;/a&gt;&lt;a href=&quot;#&quot; aria-current=&quot;page&quot;&gt;2&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;3&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;4&lt;/a&gt;
+  &lt;a href=&quot;#&quot; aria-label=&quot;Следующая&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+&lt;/nav&gt;
+&lt;button type=&quot;button&quot; class=&quot;ui-btn ui-wide&quot;&gt;Показать ещё&lt;/button&gt;</textarea></div><div class="d-item" id="e8"><p class="d-title"><b>8</b>Шаги<button type="button" class="d-copy">Код</button></p><div class="d-show d-8"><ol class="ui-steps">
+  <li class="is-done">1<span>Первый</span></li>
+  <li aria-current="step">2<span>Второй</span></li>
+  <li>3<span>Третий</span></li>
+  <li>4<span>Готово</span></li>
+</ol></div><small class="d-note">Пройденный шаг отмечен галочкой, текущий назван словом</small><textarea class="d-src" hidden>&lt;ol class=&quot;ui-steps&quot;&gt;
+  &lt;li class=&quot;is-done&quot;&gt;1&lt;span&gt;Первый&lt;/span&gt;&lt;/li&gt;
+  &lt;li aria-current=&quot;step&quot;&gt;2&lt;span&gt;Второй&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;3&lt;span&gt;Третий&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;4&lt;span&gt;Готово&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;</textarea></div><div class="d-item" id="e9"><p class="d-title"><b>9</b>Ссылка «к содержимому»<button type="button" class="d-copy">Код</button></p><div class="d-show d-9"><a class="ui-btn ui-skip" href="#main">Перейти к содержимому</a></div><small class="d-note">Первая ссылка на странице. Видна, только когда по сайту идут клавишей Tab: нажмите Tab в начале этой страницы</small><textarea class="d-src" hidden>&lt;a class=&quot;ui-btn ui-skip&quot; href=&quot;#main&quot;&gt;Перейти к содержимому&lt;/a&gt;</textarea></div><div class="d-item d-wide" id="e10"><p class="d-title"><b>10</b>Шапка-остров от 840<button type="button" class="d-copy">Код</button></p><div class="d-show d-10"><header class="ui-island" data-island>
+  <div class="ui-island-shade"></div>
+  <div class="ui-island-bar">
+    <a class="ui-logo" href="#">Название</a>
+    <nav class="ui-island-links" aria-label="Меню сайта">
+      <a href="#">Главная</a>
+      <button type="button" data-panel="sections" aria-expanded="false">Разделы</button>
+      <a href="#">О нас</a><a href="#">Помощь</a><a href="#">Контакты</a>
+    </nav>
+    <label class="ui-island-search"><i class="ui-i ui-i--s" data-i="search"></i><input type="search" placeholder="Найти" aria-label="Поиск по сайту"><button type="button" data-panel-close aria-label="Закрыть поиск"><i class="ui-i ui-i--s" data-i="close"></i></button></label>
+    <div class="ui-island-icons">
+      <button type="button" data-panel="search" aria-expanded="false" aria-label="Поиск"><i class="ui-i ui-i--s" data-i="search"></i></button>
+      <a href="#" aria-label="Избранное"><i class="ui-i ui-i--s" data-i="heart"></i></a>
+      <a href="#" aria-label="Профиль"><i class="ui-i ui-i--s" data-i="user"></i></a>
+    </div>
+  </div>
+  <div class="ui-island-panel" data-name="sections">
+    <div class="ui-sections">
+      <a class="ui-section-main" href="#"><span class="ui-ph"></span><span><span><b>Название</b><small>Главное</small></span><i class="ui-i ui-i--s" data-i="next"></i></span></a>
+      <div><a class="ui-section" href="#"><b>Первый раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Второй раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Третий раздел</b><small>Подробности</small><span class="ui-ph"></span></a><a class="ui-section" href="#"><b>Четвёртый раздел</b><small>Подробности</small><span class="ui-ph"></span></a></div>
+    </div>
+    <nav class="ui-links" aria-label="Быстрые ссылки"><a href="#">Первая ссылка</a><a href="#">Вторая ссылка</a><a href="#">Третья ссылка</a><a href="#">Все разделы <i class="ui-i ui-i--s" data-i="next"></i></a></nav>
+  </div>
+  <div class="ui-island-panel" data-name="search">
+    <div class="ui-find">
+      <div><small>Часто ищут</small><a href="#">первый раздел</a><a href="#">помощь</a><a href="#">контакты</a></div>
+      <div><small>Нашли</small>
+        <a href="#" data-text="Первая запись"><span class="ui-photo"></span><span>Первая запись<small>Подробности</small></span></a>
+        <a href="#" data-text="Подробная запись"><span class="ui-photo"></span><span>Подробная запись<small>Подробности</small></span></a>
+        <a href="#" data-text="Последняя запись"><span class="ui-photo"></span><span>Последняя запись<small>Подробности</small></span></a>
+        <p class="ui-none ui-quiet" hidden>Ничего не нашли. Попробуйте другое слово</p>
+      </div>
+    </div>
+  </div>
+</header></div><small class="d-note">Чтобы остров стоял поверх страницы, добавьте класс ui-fixed, а на body класс ui-has-island. От 840 он появляется сам, нижнее меню скрывается</small><textarea class="d-src" hidden>&lt;header class=&quot;ui-island&quot; data-island&gt;
+  &lt;div class=&quot;ui-island-shade&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-island-bar&quot;&gt;
+    &lt;a class=&quot;ui-logo&quot; href=&quot;#&quot;&gt;Название&lt;/a&gt;
+    &lt;nav class=&quot;ui-island-links&quot; aria-label=&quot;Меню сайта&quot;&gt;
+      &lt;a href=&quot;#&quot;&gt;Главная&lt;/a&gt;
+      &lt;button type=&quot;button&quot; data-panel=&quot;sections&quot; aria-expanded=&quot;false&quot;&gt;Разделы&lt;/button&gt;
+      &lt;a href=&quot;#&quot;&gt;О нас&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Помощь&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Контакты&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;label class=&quot;ui-island-search&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;search&quot;&gt;&lt;/i&gt;&lt;input type=&quot;search&quot; placeholder=&quot;Найти&quot; aria-label=&quot;Поиск по сайту&quot;&gt;&lt;button type=&quot;button&quot; data-panel-close aria-label=&quot;Закрыть поиск&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;close&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/label&gt;
+    &lt;div class=&quot;ui-island-icons&quot;&gt;
+      &lt;button type=&quot;button&quot; data-panel=&quot;search&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Поиск&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;search&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;a href=&quot;#&quot; aria-label=&quot;Избранное&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+      &lt;a href=&quot;#&quot; aria-label=&quot;Профиль&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ui-island-panel&quot; data-name=&quot;sections&quot;&gt;
+    &lt;div class=&quot;ui-sections&quot;&gt;
+      &lt;a class=&quot;ui-section-main&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;ui-ph&quot;&gt;&lt;/span&gt;&lt;span&gt;&lt;span&gt;&lt;b&gt;Название&lt;/b&gt;&lt;small&gt;Главное&lt;/small&gt;&lt;/span&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/a&gt;
+      &lt;div&gt;&lt;a class=&quot;ui-section&quot; href=&quot;#&quot;&gt;&lt;b&gt;Первый раздел&lt;/b&gt;&lt;small&gt;Подробности&lt;/small&gt;&lt;span class=&quot;ui-ph&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;ui-section&quot; href=&quot;#&quot;&gt;&lt;b&gt;Второй раздел&lt;/b&gt;&lt;small&gt;Подробности&lt;/small&gt;&lt;span class=&quot;ui-ph&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;ui-section&quot; href=&quot;#&quot;&gt;&lt;b&gt;Третий раздел&lt;/b&gt;&lt;small&gt;Подробности&lt;/small&gt;&lt;span class=&quot;ui-ph&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;a class=&quot;ui-section&quot; href=&quot;#&quot;&gt;&lt;b&gt;Четвёртый раздел&lt;/b&gt;&lt;small&gt;Подробности&lt;/small&gt;&lt;span class=&quot;ui-ph&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;nav class=&quot;ui-links&quot; aria-label=&quot;Быстрые ссылки&quot;&gt;&lt;a href=&quot;#&quot;&gt;Первая ссылка&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Вторая ссылка&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Третья ссылка&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Все разделы &lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/a&gt;&lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;ui-island-panel&quot; data-name=&quot;search&quot;&gt;
+    &lt;div class=&quot;ui-find&quot;&gt;
+      &lt;div&gt;&lt;small&gt;Часто ищут&lt;/small&gt;&lt;a href=&quot;#&quot;&gt;первый раздел&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;помощь&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;контакты&lt;/a&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;small&gt;Нашли&lt;/small&gt;
+        &lt;a href=&quot;#&quot; data-text=&quot;Первая запись&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;span&gt;Первая запись&lt;small&gt;Подробности&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
+        &lt;a href=&quot;#&quot; data-text=&quot;Подробная запись&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;span&gt;Подробная запись&lt;small&gt;Подробности&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
+        &lt;a href=&quot;#&quot; data-text=&quot;Последняя запись&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;span&gt;Последняя запись&lt;small&gt;Подробности&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
+        &lt;p class=&quot;ui-none ui-quiet&quot; hidden&gt;Ничего не нашли. Попробуйте другое слово&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</textarea></div><div class="d-item d-wide" id="e11"><p class="d-title"><b>11</b>Подвал сайта<button type="button" class="d-copy">Код</button></p><div class="d-show d-11"><footer class="ui-foot">
+  <div><a class="ui-logo" href="#">Название</a><p>Одна короткая фраза о том, что это за проект.</p></div>
+  <div><b>Условия</b><a href="#">Доставка</a><a href="#">Оплата</a><a href="#">Возврат</a></div>
+  <div><b>О проекте</b><a href="#">О нас</a><a href="#">Вопросы</a><a href="#">Контакты</a></div>
+  <div><b>Связь</b><a href="#">Telegram</a><a href="#">Instagram</a><a href="#">Почта</a></div>
+  <small>© 2026. Политика и условия</small>
+</footer></div><small class="d-note">Доставка, оплата и возврат живут здесь</small><textarea class="d-src" hidden>&lt;footer class=&quot;ui-foot&quot;&gt;
+  &lt;div&gt;&lt;a class=&quot;ui-logo&quot; href=&quot;#&quot;&gt;Название&lt;/a&gt;&lt;p&gt;Одна короткая фраза о том, что это за проект.&lt;/p&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;Условия&lt;/b&gt;&lt;a href=&quot;#&quot;&gt;Доставка&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Оплата&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Возврат&lt;/a&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;О проекте&lt;/b&gt;&lt;a href=&quot;#&quot;&gt;О нас&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Вопросы&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Контакты&lt;/a&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;Связь&lt;/b&gt;&lt;a href=&quot;#&quot;&gt;Telegram&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Instagram&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Почта&lt;/a&gt;&lt;/div&gt;
+  &lt;small&gt;© 2026. Политика и условия&lt;/small&gt;
+&lt;/footer&gt;</textarea></div></div></section><section id="g2"><h2 class="ui-h1">Кнопки и ссылки</h2><div class="d-grid"><div class="d-item" id="e12"><p class="d-title"><b>12</b>Главная кнопка<button type="button" class="d-copy">Код</button></p><div class="d-show d-12"><button type="button" class="ui-btn ui-wide">Сохранить</button>
+<button type="button" class="ui-btn ui-wide" aria-busy="true" style="--v: 60%"><b>Сохраняем</b></button>
+<button type="button" class="ui-btn ui-wide" disabled>Сохранить</button></div><small class="d-note">Обычная, ожидание, недоступная</small><textarea class="d-src" hidden>&lt;button type=&quot;button&quot; class=&quot;ui-btn ui-wide&quot;&gt;Сохранить&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;ui-btn ui-wide&quot; aria-busy=&quot;true&quot; style=&quot;--v: 60%&quot;&gt;&lt;b&gt;Сохраняем&lt;/b&gt;&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;ui-btn ui-wide&quot; disabled&gt;Сохранить&lt;/button&gt;</textarea></div><div class="d-item" id="e13"><p class="d-title"><b>13</b>Вторая рядом с главной<button type="button" class="d-copy">Код</button></p><div class="d-show d-13"><div class="ui-two">
+  <button type="button" class="ui-txt">Отменить</button>
+  <button type="button" class="ui-btn">Сохранить</button>
+</div></div><small class="d-note">Главная справа, ближе к большому пальцу</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-two&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-txt&quot;&gt;Отменить&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot;&gt;Сохранить&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e14"><p class="d-title"><b>14</b>Опасная<button type="button" class="d-copy">Код</button></p><div class="d-show d-14"><div class="ui-two">
+  <button type="button" class="ui-txt">Отмена</button>
+  <button type="button" class="ui-btn ui-btn--bad">Удалить</button>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-two&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-txt&quot;&gt;Отмена&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn ui-btn--bad&quot;&gt;Удалить&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e15"><p class="d-title"><b>15</b>Текстовая<button type="button" class="d-copy">Код</button></p><div class="d-show d-15"><button type="button" class="ui-txt">Забыли пароль?</button>
+<button type="button" class="ui-txt ui-txt--main"><i class="ui-i" data-i="plus"></i>Добавить</button>
+<button type="button" class="ui-txt ui-txt--bad">Выйти</button></div><small class="d-note">Тихая, заметная, опасная</small><textarea class="d-src" hidden>&lt;button type=&quot;button&quot; class=&quot;ui-txt&quot;&gt;Забыли пароль?&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;ui-txt ui-txt--main&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;Добавить&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;ui-txt ui-txt--bad&quot;&gt;Выйти&lt;/button&gt;</textarea></div><div class="d-item" id="e16"><p class="d-title"><b>16</b>Кнопка-иконка<button type="button" class="d-copy">Код</button></p><div class="d-show d-16"><div class="ui-row">
+  <button type="button" class="ui-ib ui-ib--heart" data-press aria-pressed="true" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <button type="button" class="ui-ib" aria-label="Поделиться"><i class="ui-i" data-i="share"></i></button>
+  <button type="button" class="ui-ib" aria-label="Ещё"><i class="ui-i" data-i="more"></i></button>
+</div></div><small class="d-note">Нажмите на сердце: выбранное ложится на капсулу</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-row&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart&quot; data-press aria-pressed=&quot;true&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; aria-label=&quot;Поделиться&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;share&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; aria-label=&quot;Ещё&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;more&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e17"><p class="d-title"><b>17</b>Группа кнопок<button type="button" class="d-copy">Код</button></p><div class="d-show d-17"><div class="ui-group" role="group" aria-label="Действия">
+  <button type="button" aria-label="Изменить"><i class="ui-i" data-i="edit"></i></button>
+  <button type="button" aria-label="Скопировать"><i class="ui-i" data-i="copy"></i></button>
+  <button type="button" aria-label="Поделиться"><i class="ui-i" data-i="share"></i></button>
+  <button type="button" aria-label="Удалить"><i class="ui-i" data-i="trash"></i></button>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-group&quot; role=&quot;group&quot; aria-label=&quot;Действия&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;Изменить&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;edit&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;Скопировать&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;Поделиться&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;share&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;Удалить&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;trash&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e18"><p class="d-title"><b>18</b>Плавающая кнопка<button type="button" class="d-copy">Код</button></p><div class="d-show d-18"><button type="button" class="ui-btn ui-float"><i class="ui-i" data-i="plus"></i>Добавить</button></div><small class="d-note">16 до правого края и до низа. Над нижним меню поднимается сама</small><textarea class="d-src" hidden>&lt;button type=&quot;button&quot; class=&quot;ui-btn ui-float&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;Добавить&lt;/button&gt;</textarea></div><div class="d-item" id="e19"><p class="d-title"><b>19</b>Ссылка<button type="button" class="d-copy">Код</button></p><div class="d-show d-19"><p>Прочитайте <a class="ui-link" href="#link">условия доставки</a> до оплаты. Если передумаете, поможет <a class="ui-link is-seen" href="#link2">возврат</a>, он описан отдельно.</p>
+<p><a class="ui-link" href="https://example.com" target="_blank" rel="noopener">на другой сайт</a></p></div><small class="d-note">Ссылка внутри текста лежит в пилюле</small><textarea class="d-src" hidden>&lt;p&gt;Прочитайте &lt;a class=&quot;ui-link&quot; href=&quot;#link&quot;&gt;условия доставки&lt;/a&gt; до оплаты. Если передумаете, поможет &lt;a class=&quot;ui-link is-seen&quot; href=&quot;#link2&quot;&gt;возврат&lt;/a&gt;, он описан отдельно.&lt;/p&gt;
+&lt;p&gt;&lt;a class=&quot;ui-link&quot; href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;на другой сайт&lt;/a&gt;&lt;/p&gt;</textarea></div></div></section><section id="g3"><h2 class="ui-h1">Выбор</h2><div class="d-grid"><div class="d-item" id="e20"><p class="d-title"><b>20</b>Переключатель<button type="button" class="d-copy">Код</button></p><div class="d-show d-20"><label class="ui-switch">Уведомления<input type="checkbox" role="switch" name="notify" checked></label>
+<label class="ui-switch">Звук<input type="checkbox" role="switch" name="sound"></label></div><textarea class="d-src" hidden>&lt;label class=&quot;ui-switch&quot;&gt;Уведомления&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; name=&quot;notify&quot; checked&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-switch&quot;&gt;Звук&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; name=&quot;sound&quot;&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e21"><p class="d-title"><b>21</b>Галочка<button type="button" class="d-copy">Код</button></p><div class="d-show d-21"><label class="ui-choice">Первое<input type="checkbox" name="add" value="1" checked></label>
+<label class="ui-choice">Второе<input type="checkbox" name="add" value="2"></label>
+<label class="ui-choice">Третье<input type="checkbox" name="add" value="3" checked></label></div><small class="d-note">Можно выбрать несколько</small><textarea class="d-src" hidden>&lt;label class=&quot;ui-choice&quot;&gt;Первое&lt;input type=&quot;checkbox&quot; name=&quot;add&quot; value=&quot;1&quot; checked&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-choice&quot;&gt;Второе&lt;input type=&quot;checkbox&quot; name=&quot;add&quot; value=&quot;2&quot;&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-choice&quot;&gt;Третье&lt;input type=&quot;checkbox&quot; name=&quot;add&quot; value=&quot;3&quot; checked&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e22"><p class="d-title"><b>22</b>Радиокнопка<button type="button" class="d-copy">Код</button></p><div class="d-show d-22"><label class="ui-choice">Самовывоз<input type="radio" name="way" value="1"></label>
+<label class="ui-choice">Курьер<input type="radio" name="way" value="2" checked></label>
+<label class="ui-choice">Почта<input type="radio" name="way" value="3"></label></div><small class="d-note">Только одно: галочка переходит</small><textarea class="d-src" hidden>&lt;label class=&quot;ui-choice&quot;&gt;Самовывоз&lt;input type=&quot;radio&quot; name=&quot;way&quot; value=&quot;1&quot;&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-choice&quot;&gt;Курьер&lt;input type=&quot;radio&quot; name=&quot;way&quot; value=&quot;2&quot; checked&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-choice&quot;&gt;Почта&lt;input type=&quot;radio&quot; name=&quot;way&quot; value=&quot;3&quot;&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e23"><p class="d-title"><b>23</b>Чипы-фильтры<button type="button" class="d-copy">Код</button></p><div class="d-show d-23"><div class="ui-chips">
+  <label>Первый<input type="checkbox" name="filter" value="1" checked></label>
+  <label>Второй<input type="checkbox" name="filter" value="2"></label>
+  <label>Третий<input type="checkbox" name="filter" value="3" checked></label>
+  <label>Четвёртый<input type="checkbox" name="filter" value="4"></label>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-chips&quot;&gt;
+  &lt;label&gt;Первый&lt;input type=&quot;checkbox&quot; name=&quot;filter&quot; value=&quot;1&quot; checked&gt;&lt;/label&gt;
+  &lt;label&gt;Второй&lt;input type=&quot;checkbox&quot; name=&quot;filter&quot; value=&quot;2&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Третий&lt;input type=&quot;checkbox&quot; name=&quot;filter&quot; value=&quot;3&quot; checked&gt;&lt;/label&gt;
+  &lt;label&gt;Четвёртый&lt;input type=&quot;checkbox&quot; name=&quot;filter&quot; value=&quot;4&quot;&gt;&lt;/label&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e24"><p class="d-title"><b>24</b>Выпадающий список<button type="button" class="d-copy">Код</button></p><div class="d-show d-24"><div class="ui-select" data-select>
+  <button type="button" class="ui-btn" data-toggle="city" aria-haspopup="listbox" aria-expanded="false"><span data-label>Владивосток</span><i class="ui-i ui-i--s" data-i="down"></i></button>
+  <div class="ui-list ui-drop" id="city" role="listbox" hidden>
+    <button type="button" class="ui-opt" role="option" aria-selected="true" data-value="vvo">Владивосток</button>
+    <button type="button" class="ui-opt" role="option" aria-selected="false" data-value="nakhodka">Находка</button>
+    <button type="button" class="ui-opt" role="option" aria-selected="false" data-value="ussuriysk">Уссурийск</button>
+  </div>
+  <input type="hidden" name="city">
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-select&quot; data-select&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot; data-toggle=&quot;city&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot;&gt;&lt;span data-label&gt;Владивосток&lt;/span&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;down&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-list ui-drop&quot; id=&quot;city&quot; role=&quot;listbox&quot; hidden&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;option&quot; aria-selected=&quot;true&quot; data-value=&quot;vvo&quot;&gt;Владивосток&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;nakhodka&quot;&gt;Находка&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;option&quot; aria-selected=&quot;false&quot; data-value=&quot;ussuriysk&quot;&gt;Уссурийск&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;city&quot;&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e25"><p class="d-title"><b>25</b>Дата и время<button type="button" class="d-copy">Код</button></p><div class="d-show d-25"><div data-calendar><input type="hidden" name="date"></div>
+<div class="ui-tabs" data-one role="group" aria-label="Время">
+  <button type="button" aria-pressed="false">10:00</button>
+  <button type="button" aria-pressed="true">12:00</button>
+  <button type="button" aria-pressed="false">14:00</button>
+  <button type="button" aria-pressed="false">16:00</button>
+</div></div><small class="d-note">data-value ставит день, data-min и data-max ограничивают выбор: 2026-12-25</small><textarea class="d-src" hidden>&lt;div data-calendar&gt;&lt;input type=&quot;hidden&quot; name=&quot;date&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-tabs&quot; data-one role=&quot;group&quot; aria-label=&quot;Время&quot;&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;10:00&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;12:00&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;14:00&lt;/button&gt;
+  &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;16:00&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e26"><p class="d-title"><b>26</b>Ползунок<button type="button" class="d-copy">Код</button></p><div class="d-show d-26"><label class="ui-slider"><span>Громкость</span><b>40</b><input type="range" name="volume" min="0" max="100" value="40"></label></div><textarea class="d-src" hidden>&lt;label class=&quot;ui-slider&quot;&gt;&lt;span&gt;Громкость&lt;/span&gt;&lt;b&gt;40&lt;/b&gt;&lt;input type=&quot;range&quot; name=&quot;volume&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;40&quot;&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e27"><p class="d-title"><b>27</b>Счётчик<button type="button" class="d-copy">Код</button></p><div class="d-show d-27"><div class="ui-count" data-min="1" data-max="99">
+  <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+  <b aria-live="polite">2</b>
+  <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+  <input type="hidden" name="count">
+</div></div><small class="d-note">Тот же, что в карточке. На наименьшем числе минус гаснет</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-count&quot; data-min=&quot;1&quot; data-max=&quot;99&quot;&gt;
+  &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;b aria-live=&quot;polite&quot;&gt;2&lt;/b&gt;
+  &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;count&quot;&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e28"><p class="d-title"><b>28</b>Оценка<button type="button" class="d-copy">Код</button></p><div class="d-show d-28"><fieldset class="ui-stars">
+  <legend class="ui-sr">Оценка</legend>
+  <label aria-label="1 из 5"><i class="ui-i" data-i="star"></i><input type="radio" name="rate" value="1"></label>
+  <label aria-label="2 из 5"><i class="ui-i" data-i="star"></i><input type="radio" name="rate" value="2"></label>
+  <label aria-label="3 из 5"><i class="ui-i" data-i="star"></i><input type="radio" name="rate" value="3"></label>
+  <label aria-label="4 из 5"><i class="ui-i" data-i="star"></i><input type="radio" name="rate" value="4" checked></label>
+  <label aria-label="5 из 5"><i class="ui-i" data-i="star"></i><input type="radio" name="rate" value="5"></label>
+  <output>4 из 5</output>
+</fieldset></div><textarea class="d-src" hidden>&lt;fieldset class=&quot;ui-stars&quot;&gt;
+  &lt;legend class=&quot;ui-sr&quot;&gt;Оценка&lt;/legend&gt;
+  &lt;label aria-label=&quot;1 из 5&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;star&quot;&gt;&lt;/i&gt;&lt;input type=&quot;radio&quot; name=&quot;rate&quot; value=&quot;1&quot;&gt;&lt;/label&gt;
+  &lt;label aria-label=&quot;2 из 5&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;star&quot;&gt;&lt;/i&gt;&lt;input type=&quot;radio&quot; name=&quot;rate&quot; value=&quot;2&quot;&gt;&lt;/label&gt;
+  &lt;label aria-label=&quot;3 из 5&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;star&quot;&gt;&lt;/i&gt;&lt;input type=&quot;radio&quot; name=&quot;rate&quot; value=&quot;3&quot;&gt;&lt;/label&gt;
+  &lt;label aria-label=&quot;4 из 5&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;star&quot;&gt;&lt;/i&gt;&lt;input type=&quot;radio&quot; name=&quot;rate&quot; value=&quot;4&quot; checked&gt;&lt;/label&gt;
+  &lt;label aria-label=&quot;5 из 5&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;star&quot;&gt;&lt;/i&gt;&lt;input type=&quot;radio&quot; name=&quot;rate&quot; value=&quot;5&quot;&gt;&lt;/label&gt;
+  &lt;output&gt;4 из 5&lt;/output&gt;
+&lt;/fieldset&gt;</textarea></div></div></section><section id="g4"><h2 class="ui-h1">Ввод</h2><div class="d-grid"><div class="d-item" id="e29"><p class="d-title"><b>29</b>Текстовое поле<button type="button" class="d-copy">Код</button></p><div class="d-show d-29"><label class="ui-field"><input name="street" value="Светланская, 10"><small>Улица и дом</small></label>
+<label class="ui-field"><input name="flat" value="42" inputmode="numeric"><small>Квартира</small></label>
+<label class="ui-field"><input name="entrance" placeholder="Не заполнено"><small>Подъезд</small></label></div><small class="d-note">Обводка есть всегда. Где печатают, она белая. Единицу ставят в подпись: «Вес, кг»</small><textarea class="d-src" hidden>&lt;label class=&quot;ui-field&quot;&gt;&lt;input name=&quot;street&quot; value=&quot;Светланская, 10&quot;&gt;&lt;small&gt;Улица и дом&lt;/small&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-field&quot;&gt;&lt;input name=&quot;flat&quot; value=&quot;42&quot; inputmode=&quot;numeric&quot;&gt;&lt;small&gt;Квартира&lt;/small&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-field&quot;&gt;&lt;input name=&quot;entrance&quot; placeholder=&quot;Не заполнено&quot;&gt;&lt;small&gt;Подъезд&lt;/small&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e30"><p class="d-title"><b>30</b>Подпись, подсказка и ошибка<button type="button" class="d-copy">Код</button></p><div class="d-show d-30"><label class="ui-field"><input name="name" placeholder="Имя"><small>Как в документе</small></label>
+<label class="ui-field"><input name="flat2" placeholder="Квартира" aria-invalid="true"><small>Введите номер квартиры</small></label>
+<label class="ui-field"><input value="Россия" disabled><small>Менять нельзя</small></label></div><small class="d-note">Ошибку включает aria-invalid=&quot;true&quot; у поля</small><textarea class="d-src" hidden>&lt;label class=&quot;ui-field&quot;&gt;&lt;input name=&quot;name&quot; placeholder=&quot;Имя&quot;&gt;&lt;small&gt;Как в документе&lt;/small&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-field&quot;&gt;&lt;input name=&quot;flat2&quot; placeholder=&quot;Квартира&quot; aria-invalid=&quot;true&quot;&gt;&lt;small&gt;Введите номер квартиры&lt;/small&gt;&lt;/label&gt;
+&lt;label class=&quot;ui-field&quot;&gt;&lt;input value=&quot;Россия&quot; disabled&gt;&lt;small&gt;Менять нельзя&lt;/small&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e31"><p class="d-title"><b>31</b>Большое поле<button type="button" class="d-copy">Код</button></p><div class="d-show d-31"><label class="ui-field"><textarea rows="3" maxlength="200" name="comment">Позвоните за 10 минут</textarea><small><span>Комментарий</span><span data-left>21 из 200</span></small></label></div><textarea class="d-src" hidden>&lt;label class=&quot;ui-field&quot;&gt;&lt;textarea rows=&quot;3&quot; maxlength=&quot;200&quot; name=&quot;comment&quot;&gt;Позвоните за 10 минут&lt;/textarea&gt;&lt;small&gt;&lt;span&gt;Комментарий&lt;/span&gt;&lt;span data-left&gt;21 из 200&lt;/span&gt;&lt;/small&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e32"><p class="d-title"><b>32</b>Поиск<button type="button" class="d-copy">Код</button></p><div class="d-show d-32"><label class="ui-search"><i class="ui-i" data-i="search"></i><input type="search" placeholder="Найти" aria-label="Поиск"></label></div><textarea class="d-src" hidden>&lt;label class=&quot;ui-search&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;search&quot;&gt;&lt;/i&gt;&lt;input type=&quot;search&quot; placeholder=&quot;Найти&quot; aria-label=&quot;Поиск&quot;&gt;&lt;/label&gt;</textarea></div><div class="d-item" id="e33"><p class="d-title"><b>33</b>Автодополнение<button type="button" class="d-copy">Код</button></p><div class="d-show d-33"><div class="ui-suggest" data-suggest>
+  <label class="ui-search"><i class="ui-i" data-i="search"></i><input type="search" placeholder="Город" aria-label="Город" autocomplete="off"></label>
+  <div class="ui-list ui-drop" hidden>
+    <button type="button" class="ui-opt">Владивосток</button>
+    <button type="button" class="ui-opt">Владикавказ</button>
+    <button type="button" class="ui-opt">Владимир</button>
+    <button type="button" class="ui-opt">Москва</button>
+    <button type="button" class="ui-opt">Находка</button>
+    <button type="button" class="ui-opt">Уссурийск</button>
+    <button type="button" class="ui-opt">Хабаровск</button>
+  </div>
+</div></div><small class="d-note">Начните печатать «Вла». Список слов лежит прямо в разметке</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-suggest&quot; data-suggest&gt;
+  &lt;label class=&quot;ui-search&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;search&quot;&gt;&lt;/i&gt;&lt;input type=&quot;search&quot; placeholder=&quot;Город&quot; aria-label=&quot;Город&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;
+  &lt;div class=&quot;ui-list ui-drop&quot; hidden&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Владивосток&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Владикавказ&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Владимир&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Москва&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Находка&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Уссурийск&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot;&gt;Хабаровск&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e34"><p class="d-title"><b>34</b>Пароль<button type="button" class="d-copy">Код</button></p><div class="d-show d-34"><div class="ui-secret" data-secret>
+  <div class="ui-dots" aria-hidden="true"></div>
+  <small></small>
+  <input type="password" name="password" minlength="8" maxlength="64" autocomplete="current-password" aria-label="Пароль">
+  <button type="button" class="ui-ib" data-eye aria-label="Показать пароль"><i class="ui-i" data-i="eyeoff"></i></button>
+</div></div><small class="d-note">Нажмите на квадратики и печатайте</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-secret&quot; data-secret&gt;
+  &lt;div class=&quot;ui-dots&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;small&gt;&lt;/small&gt;
+  &lt;input type=&quot;password&quot; name=&quot;password&quot; minlength=&quot;8&quot; maxlength=&quot;64&quot; autocomplete=&quot;current-password&quot; aria-label=&quot;Пароль&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; data-eye aria-label=&quot;Показать пароль&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;eyeoff&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e35"><p class="d-title"><b>35</b>Телефон<button type="button" class="d-copy">Код</button></p><div class="d-show d-35"><div class="ui-phone" data-phone data-value="+7900">
+  <div class="ui-phone-row"><label class="ui-phone-in"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="+" aria-label="Телефон"></label></div>
+  <small class="ui-phone-name"></small>
+  <input type="hidden" name="phone">
+</div></div><small class="d-note">Флаг меняется сам, когда печатают код. Нажмите на флаг, чтобы выбрать страну</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-phone&quot; data-phone data-value=&quot;+7900&quot;&gt;
+  &lt;div class=&quot;ui-phone-row&quot;&gt;&lt;label class=&quot;ui-phone-in&quot;&gt;&lt;input type=&quot;tel&quot; inputmode=&quot;tel&quot; autocomplete=&quot;tel&quot; placeholder=&quot;+&quot; aria-label=&quot;Телефон&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;small class=&quot;ui-phone-name&quot;&gt;&lt;/small&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;phone&quot;&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e36"><p class="d-title"><b>36</b>Код из SMS<button type="button" class="d-copy">Код</button></p><div class="d-show d-36"><div class="ui-code" data-code><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="5" aria-label="Код из SMS"></div></div><small class="d-note">Нажмите и печатайте. Когда код набран, приходит событие ui:done</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-code&quot; data-code&gt;&lt;input type=&quot;text&quot; name=&quot;code&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; maxlength=&quot;5&quot; aria-label=&quot;Код из SMS&quot;&gt;&lt;/div&gt;</textarea></div><div class="d-item" id="e38"><p class="d-title"><b>38</b>Цифровая клавиатура<button type="button" class="d-copy">Код</button></p><div class="d-show d-38"><div data-keypad="4" role="group" aria-label="Код входа"></div></div><small class="d-note">Число знаков стоит в data-keypad. Когда код набран, приходит событие ui:done</small><textarea class="d-src" hidden>&lt;div data-keypad=&quot;4&quot; role=&quot;group&quot; aria-label=&quot;Код входа&quot;&gt;&lt;/div&gt;</textarea></div><div class="d-item" id="e39"><p class="d-title"><b>39</b>Загрузка файла<button type="button" class="d-copy">Код</button></p><div class="d-show d-39"><div data-upload>
+  <label class="ui-btn ui-wide"><i class="ui-i" data-i="plus"></i>Выбрать файл<input class="ui-sr" type="file" name="files" multiple></label>
+  <div data-files>
+    <div class="ui-line"><i class="ui-i" data-i="file"></i><span>договор.pdf<small>2 МБ</small></span><i class="ui-ok">Готово</i></div>
+  </div>
+</div></div><small class="d-note">Выбранные файлы появляются в списке сами. Отправку на сервер пишет проект</small><textarea class="d-src" hidden>&lt;div data-upload&gt;
+  &lt;label class=&quot;ui-btn ui-wide&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;Выбрать файл&lt;input class=&quot;ui-sr&quot; type=&quot;file&quot; name=&quot;files&quot; multiple&gt;&lt;/label&gt;
+  &lt;div data-files&gt;
+    &lt;div class=&quot;ui-line&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;file&quot;&gt;&lt;/i&gt;&lt;span&gt;договор.pdf&lt;small&gt;2 МБ&lt;/small&gt;&lt;/span&gt;&lt;i class=&quot;ui-ok&quot;&gt;Готово&lt;/i&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></section><section id="g5"><h2 class="ui-h1">Содержимое</h2><div class="d-grid"><div class="d-item" id="e40"><p class="d-title"><b>40</b>Карточка<button type="button" class="d-copy">Код</button></p><div class="d-show d-40"><div class="ui-cards">
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">1</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+    <a class="ui-go" href="#">Открыть<i class="ui-i ui-i--s" data-i="next"></i></a>
+  </div>
+</article>
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+  </div>
+</article>
+</div></div><small class="d-note">Плитка, две в ряд. Для списка добавьте к ui-cards класс is-list. Фото ставят внутрь ui-photo: &lt;img src=&quot;…&quot; alt=&quot;…&quot;&gt;</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-cards&quot;&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;1&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+    &lt;a class=&quot;ui-go&quot; href=&quot;#&quot;&gt;Открыть&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e40"><p class="d-title"><b>40</b>Карточка: список и главная<button type="button" class="d-copy">Код</button></p><div class="d-show d-40"><div class="ui-cards is-list">
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b><small>подробности</small>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">1</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+</div>
+<article class="ui-card ui-card--main">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <small>Главное</small><b>Название</b><small>подробности в одну или две строки</small>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-cards is-list&quot;&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности&lt;/small&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;1&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;/div&gt;
+&lt;article class=&quot;ui-card ui-card--main&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;small&gt;Главное&lt;/small&gt;&lt;b&gt;Название&lt;/b&gt;&lt;small&gt;подробности в одну или две строки&lt;/small&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</textarea></div><div class="d-item d-wide" id="e40"><p class="d-title"><b>40</b>Карточка на большом экране<button type="button" class="d-copy">Код</button></p><div class="d-show d-40"><div class="ui-cards" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+</div></div><small class="d-note">Наведите мышь: плашка раскроется</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-cards&quot; style=&quot;grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px&quot;&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e41"><p class="d-title"><b>41</b>Строка списка<button type="button" class="d-copy">Код</button></p><div class="d-show d-41"><div class="ui-line">Название</div>
+<div class="ui-line">Со значением<i>Да</i></div>
+<a class="ui-line" href="#"><i class="ui-i" data-i="bell"></i>С иконкой<i class="ui-i ui-i--s" data-i="next"></i></a>
+<div class="ui-line"><span class="ui-photo"></span><span>С картинкой<small>Подпись под названием</small></span></div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-line&quot;&gt;Название&lt;/div&gt;
+&lt;div class=&quot;ui-line&quot;&gt;Со значением&lt;i&gt;Да&lt;/i&gt;&lt;/div&gt;
+&lt;a class=&quot;ui-line&quot; href=&quot;#&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bell&quot;&gt;&lt;/i&gt;С иконкой&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/a&gt;
+&lt;div class=&quot;ui-line&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;span&gt;С картинкой&lt;small&gt;Подпись под названием&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;</textarea></div><div class="d-item" id="e42"><p class="d-title"><b>42</b>Таблица<button type="button" class="d-copy">Код</button></p><div class="d-show d-42"><table class="ui-table" data-rows>
+  <thead><tr><th>Размер</th><th>Длина</th><th>Ширина</th></tr></thead>
+  <tbody>
+    <tr aria-selected="false"><td>S</td><td>68 см</td><td>50 см</td></tr>
+    <tr aria-selected="true"><td>M</td><td>70 см</td><td>53 см</td></tr>
+    <tr aria-selected="false"><td>L</td><td>72 см</td><td>56 см</td></tr>
+    <tr aria-selected="false"><td>XL</td><td>74 см</td><td>59 см</td></tr>
+  </tbody>
+</table></div><small class="d-note">Нажмите на строку, чтобы выделить. Без data-rows таблица просто для чтения</small><textarea class="d-src" hidden>&lt;table class=&quot;ui-table&quot; data-rows&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Размер&lt;/th&gt;&lt;th&gt;Длина&lt;/th&gt;&lt;th&gt;Ширина&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr aria-selected=&quot;false&quot;&gt;&lt;td&gt;S&lt;/td&gt;&lt;td&gt;68 см&lt;/td&gt;&lt;td&gt;50 см&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr aria-selected=&quot;true&quot;&gt;&lt;td&gt;M&lt;/td&gt;&lt;td&gt;70 см&lt;/td&gt;&lt;td&gt;53 см&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr aria-selected=&quot;false&quot;&gt;&lt;td&gt;L&lt;/td&gt;&lt;td&gt;72 см&lt;/td&gt;&lt;td&gt;56 см&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr aria-selected=&quot;false&quot;&gt;&lt;td&gt;XL&lt;/td&gt;&lt;td&gt;74 см&lt;/td&gt;&lt;td&gt;59 см&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea></div><div class="d-item" id="e43"><p class="d-title"><b>43</b>Раскрывающийся блок<button type="button" class="d-copy">Код</button></p><div class="d-show d-43"><details class="ui-acc" name="faq" open><summary>Первый вопрос<i class="ui-i ui-i--s" data-i="down"></i></summary><p>Короткий ответ в две строки, чтобы было видно, как раскрывается текст.</p></details>
+<details class="ui-acc" name="faq"><summary>Второй вопрос<i class="ui-i ui-i--s" data-i="down"></i></summary><p>Короткий ответ в две строки, чтобы было видно, как раскрывается текст.</p></details>
+<details class="ui-acc" name="faq"><summary>Третий вопрос<i class="ui-i ui-i--s" data-i="down"></i></summary><p>Короткий ответ в две строки, чтобы было видно, как раскрывается текст.</p></details></div><textarea class="d-src" hidden>&lt;details class=&quot;ui-acc&quot; name=&quot;faq&quot; open&gt;&lt;summary&gt;Первый вопрос&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;down&quot;&gt;&lt;/i&gt;&lt;/summary&gt;&lt;p&gt;Короткий ответ в две строки, чтобы было видно, как раскрывается текст.&lt;/p&gt;&lt;/details&gt;
+&lt;details class=&quot;ui-acc&quot; name=&quot;faq&quot;&gt;&lt;summary&gt;Второй вопрос&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;down&quot;&gt;&lt;/i&gt;&lt;/summary&gt;&lt;p&gt;Короткий ответ в две строки, чтобы было видно, как раскрывается текст.&lt;/p&gt;&lt;/details&gt;
+&lt;details class=&quot;ui-acc&quot; name=&quot;faq&quot;&gt;&lt;summary&gt;Третий вопрос&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;down&quot;&gt;&lt;/i&gt;&lt;/summary&gt;&lt;p&gt;Короткий ответ в две строки, чтобы было видно, как раскрывается текст.&lt;/p&gt;&lt;/details&gt;</textarea></div><div class="d-item" id="e44"><p class="d-title"><b>44</b>Разделитель<button type="button" class="d-copy">Код</button></p><div class="d-show d-44"><div class="ui-line">Первая группа</div>
+<div class="ui-gap"></div>
+<div class="ui-line">Вторая группа</div>
+<p class="ui-or">или</p></div><small class="d-note">Группы делит пустота в 32, без линий</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-line&quot;&gt;Первая группа&lt;/div&gt;
+&lt;div class=&quot;ui-gap&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-line&quot;&gt;Вторая группа&lt;/div&gt;
+&lt;p class=&quot;ui-or&quot;&gt;или&lt;/p&gt;</textarea></div><div class="d-item d-wide" id="e45"><p class="d-title"><b>45</b>Карусель<button type="button" class="d-copy">Код</button></p><div class="d-show d-45"><section data-rail aria-label="Заголовок">
+  <div class="ui-rail-top"><h2 class="ui-h2">Заголовок</h2><span class="ui-row"><button type="button" class="ui-ib" data-scroll="-1" aria-label="Назад"><i class="ui-i" data-i="back"></i></button><button type="button" class="ui-ib" data-scroll="1" aria-label="Вперёд"><i class="ui-i" data-i="next"></i></button></span></div>
+  <div class="ui-rail" tabindex="0">
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="ui-card ui-card--big">
+  <div class="ui-photo"></div>
+  <button type="button" class="ui-ib ui-ib--heart ui-like" data-press aria-pressed="false" aria-label="В избранное"><i class="ui-i" data-i="heart"></i></button>
+  <div class="ui-plate">
+    <b>Название</b>
+    <div class="ui-more"><div>
+      <p>Подробности в одну или две строки, чтобы не открывать страницу</p>
+      <dl><div><dt>Первое свойство</dt><dd>Значение</dd></div><div><dt>Второе свойство</dt><dd>Значение</dd></div></dl>
+    </div></div>
+    <div class="ui-buy">
+      <i>Цена</i>
+      <button type="button" class="ui-add" aria-label="Добавить"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      <div class="ui-count" data-min="0" data-max="99">
+        <button type="button" data-step="-1" aria-label="Меньше"><i class="ui-i ui-i--s" data-i="minus"></i></button>
+        <b aria-live="polite">0</b>
+        <button type="button" data-step="1" aria-label="Больше"><i class="ui-i ui-i--s" data-i="plus"></i></button>
+      </div>
+    </div>
+  </div>
+</article>
+  </div>
+</section></div><small class="d-note">Листается стрелками, колесом или пальцем</small><textarea class="d-src" hidden>&lt;section data-rail aria-label=&quot;Заголовок&quot;&gt;
+  &lt;div class=&quot;ui-rail-top&quot;&gt;&lt;h2 class=&quot;ui-h2&quot;&gt;Заголовок&lt;/h2&gt;&lt;span class=&quot;ui-row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; data-scroll=&quot;-1&quot; aria-label=&quot;Назад&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;back&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; data-scroll=&quot;1&quot; aria-label=&quot;Вперёд&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;next&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-rail&quot; tabindex=&quot;0&quot;&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+&lt;article class=&quot;ui-card ui-card--big&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib ui-ib--heart ui-like&quot; data-press aria-pressed=&quot;false&quot; aria-label=&quot;В избранное&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;heart&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-plate&quot;&gt;
+    &lt;b&gt;Название&lt;/b&gt;
+    &lt;div class=&quot;ui-more&quot;&gt;&lt;div&gt;
+      &lt;p&gt;Подробности в одну или две строки, чтобы не открывать страницу&lt;/p&gt;
+      &lt;dl&gt;&lt;div&gt;&lt;dt&gt;Первое свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Второе свойство&lt;/dt&gt;&lt;dd&gt;Значение&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+    &lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-buy&quot;&gt;
+      &lt;i&gt;Цена&lt;/i&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-add&quot; aria-label=&quot;Добавить&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;div class=&quot;ui-count&quot; data-min=&quot;0&quot; data-max=&quot;99&quot;&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;Меньше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;minus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+        &lt;b aria-live=&quot;polite&quot;&gt;0&lt;/b&gt;
+        &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;Больше&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;plus&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</textarea></div><div class="d-item" id="e46"><p class="d-title"><b>46</b>Галерея<button type="button" class="d-copy">Код</button></p><div class="d-show d-46"><div class="ui-gallery">
+  <div class="ui-photo"></div>
+  <div class="ui-thumbs" data-one role="group" aria-label="Фото">
+    <button type="button" aria-pressed="true" aria-label="Фото 1"><span class="ui-photo"></span></button>
+    <button type="button" aria-pressed="false" aria-label="Фото 2"><span class="ui-photo"></span></button>
+    <button type="button" aria-pressed="false" aria-label="Фото 3"><span class="ui-photo"></span></button>
+    <button type="button" aria-pressed="false" aria-label="Фото 4"><span class="ui-photo"></span></button>
+  </div>
+</div></div><small class="d-note">Большое фото меняется само. data-src у кнопки задаёт крупный файл</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-gallery&quot;&gt;
+  &lt;div class=&quot;ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-thumbs&quot; data-one role=&quot;group&quot; aria-label=&quot;Фото&quot;&gt;
+    &lt;button type=&quot;button&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Фото 1&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Фото 2&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Фото 3&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Фото 4&quot;&gt;&lt;span class=&quot;ui-photo&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e47"><p class="d-title"><b>47</b>Изображение<button type="button" class="d-copy">Код</button></p><div class="d-show d-47"><div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
+  <div class="ui-pic ui-skel" aria-label="Грузится"></div>
+  <div class="ui-pic ui-photo"></div>
+  <div class="ui-pic ui-pic--bad" role="img" aria-label="Не загрузилось"><i class="ui-i" data-i="image"></i></div>
+</div></div><small class="d-note">Грузится, готово, не вышло</small><textarea class="d-src" hidden>&lt;div style=&quot;display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px&quot;&gt;
+  &lt;div class=&quot;ui-pic ui-skel&quot; aria-label=&quot;Грузится&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-pic ui-photo&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-pic ui-pic--bad&quot; role=&quot;img&quot; aria-label=&quot;Не загрузилось&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;image&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e48"><p class="d-title"><b>48</b>Аватар<button type="button" class="d-copy">Код</button></p><div class="d-show d-48"><div class="ui-row" style="gap: 16px">
+  <span class="ui-ava">А</span>
+  <span class="ui-ava ui-photo"></span>
+  <span class="ui-ava"><i class="ui-i" data-i="user"></i></span>
+  <span class="ui-avas"><span class="ui-ava">А</span><span class="ui-ava">Л</span><span class="ui-ava">+3</span></span>
+</div></div><small class="d-note">Буква, фото, никого, несколько человек</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-row&quot; style=&quot;gap: 16px&quot;&gt;
+  &lt;span class=&quot;ui-ava&quot;&gt;А&lt;/span&gt;
+  &lt;span class=&quot;ui-ava ui-photo&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;ui-ava&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;user&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;span class=&quot;ui-avas&quot;&gt;&lt;span class=&quot;ui-ava&quot;&gt;А&lt;/span&gt;&lt;span class=&quot;ui-ava&quot;&gt;Л&lt;/span&gt;&lt;span class=&quot;ui-ava&quot;&gt;+3&lt;/span&gt;&lt;/span&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e49"><p class="d-title"><b>49</b>Бейдж и статус<button type="button" class="d-copy">Код</button></p><div class="d-show d-49"><div class="ui-row" style="gap: 12px">
+  <span class="ui-badge"><i class="ui-i" data-i="bell"></i><sup class="ui-num">3</sup></span>
+  <span class="ui-tag">Новинка</span><span class="ui-tag ui-ok">Готово</span><span class="ui-tag ui-bad">Ошибка</span>
+</div>
+<div class="ui-row" style="gap: 20px">
+  <span class="ui-state ui-ok"><i class="ui-i ui-i--s" data-i="check"></i>Готово</span><span class="ui-state"><i class="ui-i ui-i--s" data-i="refresh"></i>В работе</span><span class="ui-state ui-bad"><i class="ui-i ui-i--s" data-i="close"></i>Ошибка</span>
+</div></div><small class="d-note">Главное на капсуле, в строке без неё</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-row&quot; style=&quot;gap: 12px&quot;&gt;
+  &lt;span class=&quot;ui-badge&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;bell&quot;&gt;&lt;/i&gt;&lt;sup class=&quot;ui-num&quot;&gt;3&lt;/sup&gt;&lt;/span&gt;
+  &lt;span class=&quot;ui-tag&quot;&gt;Новинка&lt;/span&gt;&lt;span class=&quot;ui-tag ui-ok&quot;&gt;Готово&lt;/span&gt;&lt;span class=&quot;ui-tag ui-bad&quot;&gt;Ошибка&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ui-row&quot; style=&quot;gap: 20px&quot;&gt;
+  &lt;span class=&quot;ui-state ui-ok&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;check&quot;&gt;&lt;/i&gt;Готово&lt;/span&gt;&lt;span class=&quot;ui-state&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;refresh&quot;&gt;&lt;/i&gt;В работе&lt;/span&gt;&lt;span class=&quot;ui-state ui-bad&quot;&gt;&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;close&quot;&gt;&lt;/i&gt;Ошибка&lt;/span&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e50"><p class="d-title"><b>50</b>График<button type="button" class="d-copy">Код</button></p><div class="d-show d-50"><div class="ui-bars" data-one role="group" aria-label="По дням" style="--max: 31">
+  <button type="button" data-value="12" aria-label="Пн, 12" aria-pressed="false" style="--n: 12">Пн</button>
+  <button type="button" data-value="9" aria-label="Вт, 9" aria-pressed="false" style="--n: 9">Вт</button>
+  <button type="button" data-value="23" aria-label="Ср, 23" aria-pressed="false" style="--n: 23">Ср</button>
+  <button type="button" data-value="20" aria-label="Чт, 20" aria-pressed="false" style="--n: 20">Чт</button>
+  <button type="button" data-value="4" aria-label="Пт, 4" aria-pressed="false" style="--n: 4">Пт</button>
+  <button type="button" data-value="31" aria-label="Сб, 31" aria-pressed="true" style="--n: 31">Сб</button>
+  <button type="button" data-value="13" aria-label="Вс, 13" aria-pressed="false" style="--n: 13">Вс</button>
+</div>
+<div class="ui-lines" style="--max: 52">
+  <div style="--n: 52"><span>Первый</span><span>52</span></div>
+  <div style="--n: 31"><span>Второй</span><span>31</span></div>
+  <div style="--n: 19"><span>Третий</span><span>19</span></div>
+</div></div><small class="d-note">--max наибольшее число, --n значение. Нажатие на столбик даёт ui:change</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-bars&quot; data-one role=&quot;group&quot; aria-label=&quot;По дням&quot; style=&quot;--max: 31&quot;&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;12&quot; aria-label=&quot;Пн, 12&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 12&quot;&gt;Пн&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;9&quot; aria-label=&quot;Вт, 9&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 9&quot;&gt;Вт&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;23&quot; aria-label=&quot;Ср, 23&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 23&quot;&gt;Ср&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;20&quot; aria-label=&quot;Чт, 20&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 20&quot;&gt;Чт&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;4&quot; aria-label=&quot;Пт, 4&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 4&quot;&gt;Пт&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;31&quot; aria-label=&quot;Сб, 31&quot; aria-pressed=&quot;true&quot; style=&quot;--n: 31&quot;&gt;Сб&lt;/button&gt;
+  &lt;button type=&quot;button&quot; data-value=&quot;13&quot; aria-label=&quot;Вс, 13&quot; aria-pressed=&quot;false&quot; style=&quot;--n: 13&quot;&gt;Вс&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ui-lines&quot; style=&quot;--max: 52&quot;&gt;
+  &lt;div style=&quot;--n: 52&quot;&gt;&lt;span&gt;Первый&lt;/span&gt;&lt;span&gt;52&lt;/span&gt;&lt;/div&gt;
+  &lt;div style=&quot;--n: 31&quot;&gt;&lt;span&gt;Второй&lt;/span&gt;&lt;span&gt;31&lt;/span&gt;&lt;/div&gt;
+  &lt;div style=&quot;--n: 19&quot;&gt;&lt;span&gt;Третий&lt;/span&gt;&lt;span&gt;19&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e51"><p class="d-title"><b>51</b>Стили длинного текста<button type="button" class="d-copy">Код</button></p><div class="d-show d-51"><article class="ui-article">
+  <h2>Заголовок статьи</h2>
+  <p>Обычный абзац. Строка не длиннее семидесяти знаков, чтобы глаз не терял начало следующей.</p>
+  <h3>Подзаголовок</h3>
+  <ul><li>Первый пункт списка</li><li>Второй пункт списка</li></ul>
+  <p>Ссылка лежит в пилюле: <a class="ui-link" href="#link3">как мы работаем</a>. Так её видно сразу.</p>
+</article></div><textarea class="d-src" hidden>&lt;article class=&quot;ui-article&quot;&gt;
+  &lt;h2&gt;Заголовок статьи&lt;/h2&gt;
+  &lt;p&gt;Обычный абзац. Строка не длиннее семидесяти знаков, чтобы глаз не терял начало следующей.&lt;/p&gt;
+  &lt;h3&gt;Подзаголовок&lt;/h3&gt;
+  &lt;ul&gt;&lt;li&gt;Первый пункт списка&lt;/li&gt;&lt;li&gt;Второй пункт списка&lt;/li&gt;&lt;/ul&gt;
+  &lt;p&gt;Ссылка лежит в пилюле: &lt;a class=&quot;ui-link&quot; href=&quot;#link3&quot;&gt;как мы работаем&lt;/a&gt;. Так её видно сразу.&lt;/p&gt;
+&lt;/article&gt;</textarea></div><div class="d-item" id="e52"><p class="d-title"><b>52</b>QR-код<button type="button" class="d-copy">Код</button></p><div class="d-show d-52"><div class="ui-qr"><img src="img/qr-example.svg" alt="QR-код"></div></div><small class="d-note">Здесь пример рисунка. Свой код кладут внутрь картинкой</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-qr&quot;&gt;&lt;img src=&quot;img/qr-example.svg&quot; alt=&quot;QR-код&quot;&gt;&lt;/div&gt;</textarea></div></div></section><section id="g6"><h2 class="ui-h1">Окна и сообщения</h2><div class="d-grid"><div class="d-item" id="e53"><p class="d-title"><b>53</b>Диалог<button type="button" class="d-copy">Код</button></p><div class="d-show d-53"><button type="button" class="ui-txt ui-txt--bad" data-open-dialog="remove">Удалить файл</button>
+<dialog class="ui-win" id="remove" aria-labelledby="remove-t">
+  <h2 id="remove-t">Удалить файл?</h2>
+  <p>Вернуть его не получится.</p>
+  <div class="ui-two">
+    <button type="button" class="ui-txt" data-close>Отмена</button>
+    <button type="button" data-close="yes" class="ui-btn ui-btn--bad">Удалить</button>
+  </div>
+</dialog></div><small class="d-note">Нажмите «Удалить файл». Ответ читают из события close: dialog.returnValue равен yes</small><textarea class="d-src" hidden>&lt;button type=&quot;button&quot; class=&quot;ui-txt ui-txt--bad&quot; data-open-dialog=&quot;remove&quot;&gt;Удалить файл&lt;/button&gt;
+&lt;dialog class=&quot;ui-win&quot; id=&quot;remove&quot; aria-labelledby=&quot;remove-t&quot;&gt;
+  &lt;h2 id=&quot;remove-t&quot;&gt;Удалить файл?&lt;/h2&gt;
+  &lt;p&gt;Вернуть его не получится.&lt;/p&gt;
+  &lt;div class=&quot;ui-two&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-txt&quot; data-close&gt;Отмена&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-close=&quot;yes&quot; class=&quot;ui-btn ui-btn--bad&quot;&gt;Удалить&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</textarea></div><div class="d-item" id="e54"><p class="d-title"><b>54</b>Нижняя шторка<button type="button" class="d-copy">Код</button></p><div class="d-show d-54"><button type="button" class="ui-btn" data-open-dialog="way-sheet">Открыть шторку</button>
+<dialog class="ui-win ui-sheet" id="way-sheet" aria-labelledby="way-sheet-t">
+  <h2 id="way-sheet-t">Доставка</h2>
+  <div class="ui-line">Курьер<i>Завтра</i></div>
+  <div class="ui-line">Самовывоз<i>Сегодня</i></div>
+  <button type="button" class="ui-btn ui-wide" data-close>Выбрать</button>
+</dialog></div><small class="d-note">Выезжает снизу. Закрывается нажатием на экран над ней</small><textarea class="d-src" hidden>&lt;button type=&quot;button&quot; class=&quot;ui-btn&quot; data-open-dialog=&quot;way-sheet&quot;&gt;Открыть шторку&lt;/button&gt;
+&lt;dialog class=&quot;ui-win ui-sheet&quot; id=&quot;way-sheet&quot; aria-labelledby=&quot;way-sheet-t&quot;&gt;
+  &lt;h2 id=&quot;way-sheet-t&quot;&gt;Доставка&lt;/h2&gt;
+  &lt;div class=&quot;ui-line&quot;&gt;Курьер&lt;i&gt;Завтра&lt;/i&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-line&quot;&gt;Самовывоз&lt;i&gt;Сегодня&lt;/i&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn ui-wide&quot; data-close&gt;Выбрать&lt;/button&gt;
+&lt;/dialog&gt;</textarea></div><div class="d-item" id="e55"><p class="d-title"><b>55</b>Меню действий<button type="button" class="d-copy">Код</button></p><div class="d-show d-55"><div class="ui-pop">
+  <button type="button" class="ui-ib" data-toggle="acts" aria-expanded="false" aria-haspopup="menu" aria-label="Действия"><i class="ui-i" data-i="more"></i></button>
+  <div class="ui-list ui-drop" id="acts" role="menu" hidden>
+    <button type="button" class="ui-opt" role="menuitem" data-close>Поделиться<i class="ui-i ui-i--s" data-i="share"></i></button>
+    <button type="button" class="ui-opt" role="menuitem" data-close>Скопировать<i class="ui-i ui-i--s" data-i="copy"></i></button>
+    <button type="button" class="ui-opt" role="menuitem" data-close>Изменить<i class="ui-i ui-i--s" data-i="edit"></i></button>
+    <button type="button" class="ui-opt ui-opt--bad" role="menuitem" data-close>Удалить<i class="ui-i ui-i--s" data-i="trash"></i></button>
+  </div>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-pop&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; data-toggle=&quot;acts&quot; aria-expanded=&quot;false&quot; aria-haspopup=&quot;menu&quot; aria-label=&quot;Действия&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;more&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;div class=&quot;ui-list ui-drop&quot; id=&quot;acts&quot; role=&quot;menu&quot; hidden&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;menuitem&quot; data-close&gt;Поделиться&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;share&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;menuitem&quot; data-close&gt;Скопировать&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;copy&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt&quot; role=&quot;menuitem&quot; data-close&gt;Изменить&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;edit&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-opt ui-opt--bad&quot; role=&quot;menuitem&quot; data-close&gt;Удалить&lt;i class=&quot;ui-i ui-i--s&quot; data-i=&quot;trash&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e56"><p class="d-title"><b>56</b>Подсказка<button type="button" class="d-copy">Код</button></p><div class="d-show d-56"><div class="ui-help">Настройка<button type="button" class="ui-ib" data-toggle="tip" aria-expanded="true" aria-label="Что это">?</button></div>
+<div class="ui-tip" id="tip">Коротко о том, что делает эта настройка и когда она нужна.</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-help&quot;&gt;Настройка&lt;button type=&quot;button&quot; class=&quot;ui-ib&quot; data-toggle=&quot;tip&quot; aria-expanded=&quot;true&quot; aria-label=&quot;Что это&quot;&gt;?&lt;/button&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-tip&quot; id=&quot;tip&quot;&gt;Коротко о том, что делает эта настройка и когда она нужна.&lt;/div&gt;</textarea></div><div class="d-item" id="e57"><p class="d-title"><b>57</b>Всплывающая панель<button type="button" class="d-copy">Код</button></p><div class="d-show d-57"><div class="ui-pop">
+  <button type="button" class="ui-btn" data-toggle="share" aria-expanded="false">Поделиться</button>
+  <div class="ui-win ui-drop" id="share" hidden>
+    <h3>Ссылка на страницу</h3>
+    <p>Её увидит любой, у кого она есть.</p>
+    <div class="ui-two">
+      <button type="button" class="ui-txt" data-close>Закрыть</button>
+      <button type="button" class="ui-btn">Скопировать</button>
+    </div>
+  </div>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-pop&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot; data-toggle=&quot;share&quot; aria-expanded=&quot;false&quot;&gt;Поделиться&lt;/button&gt;
+  &lt;div class=&quot;ui-win ui-drop&quot; id=&quot;share&quot; hidden&gt;
+    &lt;h3&gt;Ссылка на страницу&lt;/h3&gt;
+    &lt;p&gt;Её увидит любой, у кого она есть.&lt;/p&gt;
+    &lt;div class=&quot;ui-two&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-txt&quot; data-close&gt;Закрыть&lt;/button&gt;
+      &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot;&gt;Скопировать&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e58"><p class="d-title"><b>58</b>Всплывающее уведомление<button type="button" class="d-copy">Код</button></p><div class="d-show d-58"><div class="ui-toast"><i class="ui-i ui-ok" data-i="check"></i><b>Сохранено</b><button type="button" class="ui-txt" onclick="UI.toast('Отменено', { icon: 'info', kind: 'quiet' })">Отменить</button></div></div><small class="d-note">Показать из кода: UI.toast(&#x27;Сохранено&#x27;, { action: &#x27;Отменить&#x27;, onAction() { … } }). Нажмите «Отменить», чтобы увидеть</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-toast&quot;&gt;&lt;i class=&quot;ui-i ui-ok&quot; data-i=&quot;check&quot;&gt;&lt;/i&gt;&lt;b&gt;Сохранено&lt;/b&gt;&lt;button type=&quot;button&quot; class=&quot;ui-txt&quot; onclick=&quot;UI.toast(&#x27;Отменено&#x27;, { icon: &#x27;info&#x27;, kind: &#x27;quiet&#x27; })&quot;&gt;Отменить&lt;/button&gt;&lt;/div&gt;</textarea></div><div class="d-item" id="e59"><p class="d-title"><b>59</b>Плашка-предупреждение<button type="button" class="d-copy">Код</button></p><div class="d-show d-59"><div class="ui-stack">
+  <div class="ui-note"><i class="ui-i ui-bad" data-i="warn"></i><span><b>Нет связи</b><small>Показываем то, что сохранили раньше</small></span></div>
+  <div class="ui-note"><i class="ui-i" data-i="info"></i><span><b>Скоро обновление</b><small>Займёт около минуты</small></span></div>
+  <div class="ui-note"><i class="ui-i ui-ok" data-i="check"></i><span><b>Почта подтверждена</b><small>Теперь можно войти с неё</small></span></div>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-stack&quot;&gt;
+  &lt;div class=&quot;ui-note&quot;&gt;&lt;i class=&quot;ui-i ui-bad&quot; data-i=&quot;warn&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;b&gt;Нет связи&lt;/b&gt;&lt;small&gt;Показываем то, что сохранили раньше&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-note&quot;&gt;&lt;i class=&quot;ui-i&quot; data-i=&quot;info&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;b&gt;Скоро обновление&lt;/b&gt;&lt;small&gt;Займёт около минуты&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;ui-note&quot;&gt;&lt;i class=&quot;ui-i ui-ok&quot; data-i=&quot;check&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;b&gt;Почта подтверждена&lt;/b&gt;&lt;small&gt;Теперь можно войти с неё&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e60"><p class="d-title"><b>60</b>Окно согласия с cookie<button type="button" class="d-copy">Код</button></p><div class="d-show d-60"><section class="ui-win ui-cookie" aria-label="Согласие">
+  <h3>Можно собирать статистику?</h3>
+  <p>Она подсказывает, что исправить. Сайт работает и без неё. <a class="ui-link" href="#cookie">Настроить</a></p>
+  <div class="ui-two ui-two--same">
+    <button type="button" class="ui-btn" data-answer="no">Нет</button>
+    <button type="button" class="ui-btn" data-answer="yes">Да</button>
+  </div>
+</section></div><small class="d-note">Ответ запоминается в браузере, второй раз окно не появится. Прочитать: UI.cookie()</small><textarea class="d-src" hidden>&lt;section class=&quot;ui-win ui-cookie&quot; aria-label=&quot;Согласие&quot;&gt;
+  &lt;h3&gt;Можно собирать статистику?&lt;/h3&gt;
+  &lt;p&gt;Она подсказывает, что исправить. Сайт работает и без неё. &lt;a class=&quot;ui-link&quot; href=&quot;#cookie&quot;&gt;Настроить&lt;/a&gt;&lt;/p&gt;
+  &lt;div class=&quot;ui-two ui-two--same&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot; data-answer=&quot;no&quot;&gt;Нет&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot; data-answer=&quot;yes&quot;&gt;Да&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</textarea></div></div></section><section id="g7"><h2 class="ui-h1">Состояния экрана</h2><div class="d-grid"><div class="d-item" id="e61"><p class="d-title"><b>61</b>Индикатор загрузки<button type="button" class="d-copy">Код</button></p><div class="d-show d-61"><svg class="ui-load" viewBox="0 0 48 48" role="img" aria-label="Загрузка"><rect x="2.5" y="2.5" width="43" height="43" rx="14.8"/><rect x="2.5" y="2.5" width="43" height="43" rx="14.8" pathLength="100"/></svg></div><textarea class="d-src" hidden>&lt;svg class=&quot;ui-load&quot; viewBox=&quot;0 0 48 48&quot; role=&quot;img&quot; aria-label=&quot;Загрузка&quot;&gt;&lt;rect x=&quot;2.5&quot; y=&quot;2.5&quot; width=&quot;43&quot; height=&quot;43&quot; rx=&quot;14.8&quot;/&gt;&lt;rect x=&quot;2.5&quot; y=&quot;2.5&quot; width=&quot;43&quot; height=&quot;43&quot; rx=&quot;14.8&quot; pathLength=&quot;100&quot;/&gt;&lt;/svg&gt;</textarea></div><div class="d-item" id="e62"><p class="d-title"><b>62</b>Полоса прогресса<button type="button" class="d-copy">Код</button></p><div class="d-show d-62"><div class="ui-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--v: 60%"><span>Загружаем</span><b>60 %</b></div>
+<div class="ui-ring" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--v: 60"><svg viewBox="0 0 72 72"><rect x="3" y="3" width="66" height="66" rx="22.9"/><rect x="3" y="3" width="66" height="66" rx="22.9" pathLength="100"/></svg>60</div></div><small class="d-note">--v задаёт, сколько готово</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-progress&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--v: 60%&quot;&gt;&lt;span&gt;Загружаем&lt;/span&gt;&lt;b&gt;60 %&lt;/b&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-ring&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; style=&quot;--v: 60&quot;&gt;&lt;svg viewBox=&quot;0 0 72 72&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;66&quot; height=&quot;66&quot; rx=&quot;22.9&quot;/&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;66&quot; height=&quot;66&quot; rx=&quot;22.9&quot; pathLength=&quot;100&quot;/&gt;&lt;/svg&gt;60&lt;/div&gt;</textarea></div><div class="d-item" id="e63"><p class="d-title"><b>63</b>Скелет<button type="button" class="d-copy">Код</button></p><div class="d-show d-63"><div class="ui-line" style="min-height: 68px"><i class="ui-skel" style="width: 52px; height: 52px; border-radius: 20px"></i><span><i class="ui-skel" style="width: 170px"></i><i class="ui-skel" style="width: 110px; height: 12px; margin-top: 8px"></i></span></div>
+<div class="ui-line" style="min-height: 68px"><i class="ui-skel" style="width: 52px; height: 52px; border-radius: 20px"></i><span><i class="ui-skel" style="width: 140px"></i><i class="ui-skel" style="width: 150px; height: 12px; margin-top: 8px"></i></span></div>
+<div class="ui-line" style="min-height: 68px"><i class="ui-skel" style="width: 52px; height: 52px; border-radius: 20px"></i><span><i class="ui-skel" style="width: 160px"></i><i class="ui-skel" style="width: 90px; height: 12px; margin-top: 8px"></i></span></div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-line&quot; style=&quot;min-height: 68px&quot;&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 52px; height: 52px; border-radius: 20px&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 170px&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 110px; height: 12px; margin-top: 8px&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-line&quot; style=&quot;min-height: 68px&quot;&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 52px; height: 52px; border-radius: 20px&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 140px&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 150px; height: 12px; margin-top: 8px&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;ui-line&quot; style=&quot;min-height: 68px&quot;&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 52px; height: 52px; border-radius: 20px&quot;&gt;&lt;/i&gt;&lt;span&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 160px&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ui-skel&quot; style=&quot;width: 90px; height: 12px; margin-top: 8px&quot;&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;</textarea></div><div class="d-item" id="e64"><p class="d-title"><b>64</b>Пусто<button type="button" class="d-copy">Код</button></p><div class="d-show d-64"><div class="ui-empty">
+  <i class="ui-i ui-i--l" data-i="file"></i>
+  <h3>Пока пусто</h3>
+  <p>Здесь появится то, что вы добавите</p>
+  <button type="button" class="ui-btn">Добавить</button>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-empty&quot;&gt;
+  &lt;i class=&quot;ui-i ui-i--l&quot; data-i=&quot;file&quot;&gt;&lt;/i&gt;
+  &lt;h3&gt;Пока пусто&lt;/h3&gt;
+  &lt;p&gt;Здесь появится то, что вы добавите&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot;&gt;Добавить&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e65"><p class="d-title"><b>65</b>Ошибка<button type="button" class="d-copy">Код</button></p><div class="d-show d-65"><div class="ui-empty">
+  <i class="ui-i ui-i--l ui-bad" data-i="warn"></i>
+  <h3>Не получилось</h3>
+  <p>Проверьте связь и попробуйте ещё раз</p>
+  <button type="button" class="ui-btn">Повторить</button>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-empty&quot;&gt;
+  &lt;i class=&quot;ui-i ui-i--l ui-bad&quot; data-i=&quot;warn&quot;&gt;&lt;/i&gt;
+  &lt;h3&gt;Не получилось&lt;/h3&gt;
+  &lt;p&gt;Проверьте связь и попробуйте ещё раз&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot;&gt;Повторить&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e66"><p class="d-title"><b>66</b>Успех<button type="button" class="d-copy">Код</button></p><div class="d-show d-66"><div class="ui-empty">
+  <i class="ui-i ui-i--l ui-ok" data-i="check"></i>
+  <h3>Готово</h3>
+  <p>Всё сохранено</p>
+  <button type="button" class="ui-btn">Закрыть</button>
+</div></div><textarea class="d-src" hidden>&lt;div class=&quot;ui-empty&quot;&gt;
+  &lt;i class=&quot;ui-i ui-i--l ui-ok&quot; data-i=&quot;check&quot;&gt;&lt;/i&gt;
+  &lt;h3&gt;Готово&lt;/h3&gt;
+  &lt;p&gt;Всё сохранено&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ui-btn&quot;&gt;Закрыть&lt;/button&gt;
+&lt;/div&gt;</textarea></div><div class="d-item" id="e67"><p class="d-title"><b>67</b>Обновление потягиванием<button type="button" class="d-copy">Код</button></p><div class="d-show d-67"><div class="ui-pull" data-pull style="height: 180px">
+  <svg class="ui-load ui-load--s" viewBox="0 0 48 48" role="img" aria-label="Загрузка"><rect x="2.5" y="2.5" width="43" height="43" rx="14.8"/><rect x="2.5" y="2.5" width="43" height="43" rx="14.8" pathLength="100"/></svg>
+  <div>
+    <div class="ui-line"><span>Первая строка<small>Подпись</small></span></div>
+    <div class="ui-line"><span>Вторая строка<small>Подпись</small></span></div>
+  </div>
+</div></div><small class="d-note">Потяните пальцем вниз на телефоне. Приходит событие ui:refresh, конец загрузки сообщает event.detail.done()</small><textarea class="d-src" hidden>&lt;div class=&quot;ui-pull&quot; data-pull style=&quot;height: 180px&quot;&gt;
+  &lt;svg class=&quot;ui-load ui-load--s&quot; viewBox=&quot;0 0 48 48&quot; role=&quot;img&quot; aria-label=&quot;Загрузка&quot;&gt;&lt;rect x=&quot;2.5&quot; y=&quot;2.5&quot; width=&quot;43&quot; height=&quot;43&quot; rx=&quot;14.8&quot;/&gt;&lt;rect x=&quot;2.5&quot; y=&quot;2.5&quot; width=&quot;43&quot; height=&quot;43&quot; rx=&quot;14.8&quot; pathLength=&quot;100&quot;/&gt;&lt;/svg&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;ui-line&quot;&gt;&lt;span&gt;Первая строка&lt;small&gt;Подпись&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;ui-line&quot;&gt;&lt;span&gt;Вторая строка&lt;small&gt;Подпись&lt;/small&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></section>
+</main>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.d-copy'); if (b) { const t = b.closest('.d-item').querySelector('.d-src'); try { await navigator.clipboard.writeText(t.value); } catch { t.hidden = false; t.select(); document.execCommand('copy'); t.hidden = true; } UI.toast('Код скопирован'); }
+  if (e.target.closest('a[href="#"],a[href^="#link"],a[href="#cookie"]')) e.preventDefault();
+});
+</script>
+</body>
+</html>

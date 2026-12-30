@@ -1,0 +1,10 @@
+<!-- 53 | Диалог | Окна и сообщения | Нажмите «Удалить файл». Ответ читают из события close: dialog.returnValue равен yes -->
+<button type="button" class="ui-txt ui-txt--bad" data-open-dialog="remove">Удалить файл</button>
+<dialog class="ui-win" id="remove" aria-labelledby="remove-t">
+  <h2 id="remove-t">Удалить файл?</h2>
+  <p>Вернуть его не получится.</p>
+  <div class="ui-two">
+    <button type="button" class="ui-txt" data-close>Отмена</button>
+    <button type="button" data-close="yes" class="ui-btn ui-btn--bad">Удалить</button>
+  </div>
+</dialog>
