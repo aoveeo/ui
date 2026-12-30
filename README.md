@@ -9,11 +9,11 @@
 **Способ 1. Ссылкой.** Работает, если репозиторий открытый. Вставьте в `<head>` сайта:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aoveeo/ui@v1.0.0/aoveeo-ui.css">
-<script defer src="https://cdn.jsdelivr.net/gh/aoveeo/ui@v1.0.0/aoveeo-ui.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aoveeo/ui@022979b7744afc78b68a4361142e72e0665f2ab9/aoveeo-ui.css">
+<script defer src="https://cdn.jsdelivr.net/gh/aoveeo/ui@022979b7744afc78b68a4361142e72e0665f2ab9/aoveeo-ui.js"></script>
 ```
 
-`v1.0.0` это версия. Пока номер не поменяете, сайт останется прежним, даже если библиотека изменилась.
+Длинный номер это версия 1.0.0. Пока его не поменяете, сайт останется прежним, даже если библиотека изменилась. Номер новой версии виден на GitHub в списке Commits.
 
 **Способ 2. Файлами.** Работает всегда. Скопируйте в проект `aoveeo-ui.css`, `aoveeo-ui.js`, папки `fonts` и `img`:
 
@@ -25,7 +25,7 @@
 **Способ 3. Через npm** (React, Next, Vue):
 
 ```bash
-npm install github:aoveeo/ui#v1.0.0
+npm install github:aoveeo/ui#022979b7744afc78b68a4361142e72e0665f2ab9
 ```
 
 ```js
@@ -71,7 +71,8 @@ import 'aoveeo-ui'; // только в браузере
 
 1. Правьте `src/ui.css`, файл в `elements/` или добавьте рисунок в `icons/`.
 2. Запустите `python3 tools/build.py`.
-3. Поднимите номер версии в `package.json` и поставьте метку `v1.0.1`.
+3. Поднимите номер версии в `package.json` и сохраните изменения на GitHub.
+4. Обновите номер в ссылках: здесь и на тех сайтах, где нужна новая версия.
 
 `aoveeo-ui.css`, `index.html` и `ELEMENTS.md` собираются сами, руками их не правят.
 
