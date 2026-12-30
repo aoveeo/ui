@@ -13,6 +13,26 @@
   const low = (t) => t.trim().toLowerCase().replace(/ё/g, 'е');
   const starts = (t, q) => low(t).split(/\s+/).some((w, i, a) => a.slice(i).join(' ').startsWith(q));
 
+  /* ----- движение: скорости берём из стилей, чтобы менять их в одном месте ----- */
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const speed = (name) => { const v = getComputedStyle(doc.documentElement).getPropertyValue(name).trim(); return parseFloat(v) * (v.endsWith('ms') ? 1 : 1000) || 0; };
+  const move = (node, frames, name = '--ui-move') => calm() ? null : node.animate(frames, { duration: speed(name), easing: getComputedStyle(doc.documentElement).getPropertyValue('--ui-ease').trim() || 'ease' });
+  const leave = (node) => { if (calm() || !node.isConnected) return node.remove(); node.classList.add('is-out'); setTimeout(() => node.remove(), speed('--ui-close')); };
+  const pop = (node) => { node.classList.remove('is-pop'); void node.offsetWidth; node.classList.add('is-pop'); setTimeout(() => node.classList.remove('is-pop'), speed('--ui-move') + 50); };
+  /* серая капсула едет к выбранному пункту. Конечное место меряем на невидимой копии: сама кнопка в это время ещё меняет ширину */
+  const CAP = ':scope > :is([aria-pressed=true],[aria-selected=true],[aria-current]:not([aria-current=false]))';
+  const cap = (box) => {
+    let live = false;
+    const place = () => {
+      const now = $(CAP, box); if (!box.offsetWidth) return; if (!now) { box.style.setProperty('--cw', '0px'); return; }
+      const c = box.cloneNode(true), i = [...box.children].indexOf(now); c.classList.remove('has-cap', 'is-live'); c.removeAttribute('id'); c.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:${box.offsetWidth}px;inset:auto;margin:0`; [c, ...$$('*', c)].forEach((x) => { x.style.transition = 'none'; });
+      box.parentNode.append(c); const t = c.children[i], v = { cx: t.offsetLeft, cy: t.offsetTop, cw: t.offsetWidth, ch: t.offsetHeight }; c.remove();
+      for (const k in v) box.style.setProperty('--' + k, v[k] + 'px'); if (!live) { live = true; box.classList.add('has-cap'); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-live'))); }
+    };
+    place(); new MutationObserver((m) => { if (m.some((r) => r.target !== box || r.type === 'childList')) place(); }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-current', 'aria-pressed', 'aria-selected', 'class'] });
+    let w = box.offsetWidth; new ResizeObserver(() => { if (box.offsetWidth === w) return; w = box.offsetWidth; box.classList.remove('is-live'); place(); requestAnimationFrame(() => box.classList.add('is-live')); }).observe(box); doc.fonts?.ready.then(place);
+  };
+
   /* ----- плавающие панели: data-toggle="id" ----- */
   const panelOf = (b) => doc.getElementById(b.dataset.toggle);
   const setPanel = (b, open) => { const p = panelOf(b); if (!p) return; p.hidden = !open; b.setAttribute('aria-expanded', open); };
@@ -28,7 +48,7 @@
   /* ----- счётчик ----- */
   const paintCount = (c) => {
     const n = Number(c.dataset.value || 0), min = Number(c.dataset.min || 0), max = Number(c.dataset.max || 99);
-    $('b', c).textContent = n; const i = $('input', c); if (i) i.value = n;
+    const b = $('b', c), was = b.dataset.n, buy = c.closest('.ui-buy'); if (buy && n === 0 && was > 0) { /* уезжает вместе с последним числом, без нуля */ } else if (was === undefined || (buy && was === '0') || calm() || was === String(n)) b.textContent = n; else { const a = el('span', '', n), o = el('i', '', was), d = n > Number(was) ? 1 : -1; o.setAttribute('aria-hidden', 'true'); b.replaceChildren(a, o); move(a, [{ transform: `translateY(${d * 32}px)` }, { transform: 'none' }]); const x = move(o, [{ transform: 'none' }, { transform: `translateY(${-d * 32}px)` }]); x.onfinish = () => o.remove(); } b.dataset.n = n; const i = $('input', c); if (i) i.value = n;
     const inCard = c.closest('.ui-buy'); if (inCard) inCard.classList.toggle('is-on', n > 0);
     $('[data-step="-1"]', c).disabled = !inCard && n <= min; $('[data-step="1"]', c).disabled = n >= max;
   };
@@ -44,7 +64,7 @@
     let b;
     if ((b = t('[data-open-dialog]'))) { const d = doc.getElementById(b.dataset.openDialog); if (d && !d.open) d.showModal(); }
     if ((b = t('dialog [data-close]'))) b.closest('dialog').close(b.value || b.dataset.close);
-    else if ((b = t('[data-close]'))) { const p = b.closest('.ui-drop,.ui-toast,.ui-cookie'); const by = p && p.id && $(`[data-toggle="${p.id}"]`); if (by) { setPanel(by, false); by.focus(); } else if (p) p.classList.contains('ui-toast') ? p.remove() : (p.hidden = true); }
+    else if ((b = t('[data-close]'))) { const p = b.closest('.ui-drop,.ui-toast,.ui-cookie'); const by = p && p.id && $(`[data-toggle="${p.id}"]`); if (by) { setPanel(by, false); by.focus(); } else if (p) p.classList.contains('ui-toast') ? leave(p) : (p.hidden = true); }
     if (e.target.matches('dialog.ui-win')) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); }
     if ((b = t('[data-toggle]'))) setPanel(b, b.getAttribute('aria-expanded') !== 'true');
 
@@ -55,20 +75,20 @@
       else if (!was) {
         [...box.children].forEach((x) => { if (nav) x.removeAttribute(attr); else x.setAttribute(attr, x === b); x.classList.remove('is-inside'); });
         if (nav) b.setAttribute(attr, 'page');
-        if (attr === 'aria-selected') [...box.children].forEach((x) => { const p = doc.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = x !== b; });
+        if (attr === 'aria-selected') [...box.children].forEach((x) => { const p = doc.getElementById(x.getAttribute('aria-controls')); if (p) { p.hidden = x !== b; if (x === b) move(p, [{ opacity: 0 }, { opacity: 1 }]); } });
         send(box, 'change', { value, index: [...box.children].indexOf(b) });
       }
     }
-    if ((b = t('[data-press]'))) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); send(b, 'change', { value: on }); }
+    if ((b = t('[data-press]'))) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (on) pop(b); send(b, 'change', { value: on }); }
 
     if ((b = t('[data-select] [role=option]'))) { const s = b.closest('[data-select]'), btn = $('[data-toggle]', s); pick(s, b); setPanel(btn, false); btn.focus(); }
     if ((b = t('[data-suggest] .ui-opt'))) { const s = b.closest('[data-suggest]'); $('input', s).value = b.dataset.text; $('.ui-list', s).hidden = true; send(s, 'change', { value: b.dataset.text }); }
 
     if ((b = t('.ui-count [data-step]'))) { const c = b.closest('.ui-count'); setCount(c, Number(c.dataset.value || 0) + Number(b.dataset.step)); if (!Number(c.dataset.value) && c.closest('.ui-buy')) $('.ui-add', c.closest('.ui-buy'))?.focus({ preventScroll: true }); }
     if ((b = t('.ui-buy > .ui-add'))) { const c = $('.ui-count', b.parentElement); if (c) { setCount(c, 1); $('[data-step="1"]', c).focus({ preventScroll: true }); } }
-    if ((b = t('[data-scroll]'))) { const r = b.closest('[data-rail]')?.querySelector('.ui-rail'); if (r) r.scrollBy({ left: Number(b.dataset.scroll) * (r.firstElementChild.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    if ((b = t('[data-scroll]'))) { const r = b.closest('[data-rail]')?.querySelector('.ui-rail'); if (r) r.scrollBy({ left: Number(b.dataset.scroll) * (r.firstElementChild.offsetWidth + 16), behavior: calm() ? 'auto' : 'smooth' }); }
     if ((b = t('.ui-table[data-rows] tbody tr'))) { $$('tr', b.parentElement).forEach((r) => r.setAttribute('aria-selected', r === b)); send(b, 'change', { value: b.dataset.value ?? b.cells[0].textContent.trim(), index: b.sectionRowIndex }); }
-    if ((b = t('.ui-thumbs > button'))) { const g = b.closest('.ui-gallery'), p = $('.ui-photo', g), img = $('img', b); if (img) { const n = img.cloneNode(); n.src = b.dataset.src || img.src; n.removeAttribute('srcset'); p.replaceChildren(n); } }
+    if ((b = t('.ui-thumbs > button'))) { const g = b.closest('.ui-gallery'), p = $('.ui-photo', g), img = $('img', b); if (img) { const n = img.cloneNode(); n.src = b.dataset.src || img.src; n.removeAttribute('srcset'); p.replaceChildren(n); move(n, [{ opacity: 0 }, { opacity: 1 }]); } }
     if ((b = t('.ui-secret > [data-eye]'))) { e.preventDefault(); const s = b.parentElement; s.classList.toggle('is-open'); const on = s.classList.contains('is-open'); $('.ui-i', b).dataset.i = on ? 'eye' : 'eyeoff'; b.setAttribute('aria-label', on ? 'Скрыть пароль' : 'Показать пароль'); paintSecret(s); }
     if ((b = t('[data-keypad] .ui-keys button'))) key(b.closest('[data-keypad]'), b.dataset.key);
     if ((b = t('[data-calendar] [data-day]'))) { const c = b.closest('[data-calendar]'); c.dataset.value = b.dataset.day; calendar(c); send(c, 'change', { value: b.dataset.day }); $(`[data-day="${b.dataset.day}"]`, c)?.focus(); }
@@ -235,14 +255,16 @@
   const SVG = 'http://www.w3.org/2000/svg'; const shape = (p, x, y, w, r, cls) => { const e = doc.createElementNS(SVG, 'rect'); Object.entries({ x, y, width: w, height: w, rx: r }).forEach(([k, v]) => e.setAttribute(k, +v.toFixed(2))); if (cls) e.setAttribute('class', cls); p.append(e); return e; };
   const QRT = { scanned: ['Код отсканирован', 'Подтвердите вход на телефоне'], done: ['Вход выполнен', 'Можно продолжать'], expired: ['Код устарел', 'Обновите его, чтобы войти'] };
   const qrDraw = (q) => {
-    const own = $(':scope > :not(svg,.ui-qr-done,.ui-qr-new)', q), m = qrMatrix(q.dataset.qr), n = m.length, framed = Number(q.dataset.seconds) > 0, side = framed ? 256 : 288, off = (336 - side) / 2, u = side / n, half = own ? Math.max(3, Math.round(n * .1)) : 0, c = (n - 1) / 2;
+    const own = $(':scope > :not(svg,.ui-qr-new)', q), m = qrMatrix(q.dataset.qr), n = m.length, framed = Number(q.dataset.seconds) > 0, side = framed ? 256 : 288, off = (336 - side) / 2, u = side / n, half = own ? Math.max(3, Math.round(n * .1)) : 0, c = (n - 1) / 2;
     $$(':scope > svg', q).forEach((x) => x.remove()); const s = doc.createElementNS(SVG, 'svg'), code = doc.createElementNS(SVG, 'g'), eye = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
     s.setAttribute('viewBox', '0 0 336 336'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', q.dataset.label || 'QR-код'); code.setAttribute('class', 'ui-qr-code'); s.append(code);
-    m.forEach((r, y) => r.forEach((b, x) => { if (b && !eye(x, y) && !(own && Math.abs(x - c) <= half && Math.abs(y - c) <= half)) shape(code, off + (x + .08) * u, off + (y + .08) * u, .84 * u, .28 * u); }));
-    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([x, y]) => { const o = shape(code, off + (x + .5) * u, off + (y + .5) * u, 6 * u, 1.9 * u, 'ui-qr-eye'); o.style.strokeWidth = u; shape(code, off + (x + 2) * u, off + (y + 2) * u, 3 * u, u); });
+    const G = [], ray = (d) => { const k = Math.round(d / (2 * n - 2) * 19); if (!G[k]) { G[k] = doc.createElementNS(SVG, 'g'); G[k].style.setProperty('--k', k); code.append(G[k]); } return G[k]; };
+    m.forEach((r, y) => r.forEach((b, x) => { if (b && !eye(x, y) && !(own && Math.abs(x - c) <= half && Math.abs(y - c) <= half)) shape(ray(x + y), off + (x + .08) * u, off + (y + .08) * u, .84 * u, .28 * u); }));
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([x, y]) => { const o = shape(ray(0), off + (x + .5) * u, off + (y + .5) * u, 6 * u, 1.9 * u, 'ui-qr-eye'); o.style.strokeWidth = u; shape(ray(0), off + (x + 2) * u, off + (y + 2) * u, 3 * u, u); });
     q.style.setProperty('--ui-qr-in', (2 * half + 1) * u / 336 * 74 + '%');
     if (framed) { const g = doc.createElementNS(SVG, 'g'); g.setAttribute('class', 'ui-qr-time'); const R = 52, a = 325, st = a - 2 * R, arc = Math.PI * R / 2, len = 4 * (st + arc); for (let i = 0; i < 60; i++) { let d = (st / 2 + len * i / 60) % len, k = 0, x, y; for (; ; k++) { if (d < st) { x = R + d; y = 0; break; } d -= st; if (d < arc) { x = a - R + R * Math.sin(d / R); y = R - R * Math.cos(d / R); break; } d -= arc; } for (; k > 0; k--) [x, y] = [a - y, x]; shape(g, x + 1, y + 1, 9, 3); } s.append(g); }
-    q.prepend(s); if (!$('.ui-qr-done', q)) { const d = icon('check'); d.classList.add('ui-qr-done'); const b = el('button', 'ui-btn ui-qr-new', 'Обновить'); b.type = 'button'; b.onclick = () => { if (send(q, 'renew', { set: (t) => qrSet(q, { text: t }) })) qrSet(q, {}); }; q.append(d, b); }
+    const ck = doc.createElementNS(SVG, 'path'); Object.entries({ class: 'ui-qr-check', d: 'M5.5 12.5l4.3 4.3L18.5 8', pathLength: 1, 'stroke-width': 2.6, transform: 'translate(108 108) scale(5)' }).forEach(([k, v]) => ck.setAttribute(k, v)); s.append(ck);
+    q.prepend(s); if (!$('.ui-qr-new', q)) { const b = el('button', 'ui-btn ui-qr-new', 'Обновить'); b.type = 'button'; b.onclick = () => { if (send(q, 'renew', { set: (t) => qrSet(q, { text: t }) })) qrSet(q, {}); }; q.append(b); }
   };
   const qrTick = (q) => {
     const all = Number(q.dataset.seconds), st = q.dataset.state || 'wait'; if (!(all > 0) || st === 'done' || st === 'expired') return;
@@ -258,7 +280,7 @@
   /* ----- подготовка элементов, которым нужны знаки или числа ----- */
   const START = {
     '.ui-count': (c) => { c.dataset.value = c.dataset.value || $('input', c)?.value || $('b', c).textContent; paintCount(c); },
-    '.ui-slider': paintSlider, '[data-secret]': paintSecret, '[data-code]': paintCode,
+    '.ui-bar,.ui-tabs,.ui-side,.ui-pages': cap, '.ui-slider': paintSlider, '[data-secret]': paintSecret, '[data-code]': paintCode,
     '[data-keypad]': (k) => { k.ui = ''; const g = el('div', 'ui-keys'); [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'del'].forEach((d) => { if (d === '') return g.append(el('span')); const b = el('button', '', d === 'del' ? null : d); b.type = 'button'; b.dataset.key = d; if (d === 'del') { b.setAttribute('aria-label', 'Стереть'); b.append(icon('erase')); } g.append(b); }); if (!$('.ui-dots', k)) k.prepend(el('div', 'ui-dots')); k.append(g); paintKeys(k); },
     '[data-calendar]': calendar, '[data-pull]': pull, '[data-qr]': qrStart,
     '[data-select]': (s) => { const o = $('[aria-selected=true]', s); if (o) pick(s, o, true); },
@@ -273,7 +295,7 @@
     },
   };
   const ready = new WeakSet();
-  const start = (root) => { for (const s in START) { const l = $$(s, root); if (root.matches?.(s)) l.unshift(root); l.forEach((n) => { if (!ready.has(n)) { ready.add(n); START[s](n); } }); } };
+  const start = (root) => { for (const s in START) { const l = $$(s, root); if (root.matches?.(s)) l.unshift(root); l.forEach((n) => { if (n.isConnected && !ready.has(n)) { ready.add(n); START[s](n); } }); } };
   const boot = () => { start(doc); new MutationObserver((m) => m.forEach((r) => r.addedNodes.forEach((n) => n.nodeType === 1 && start(n)))).observe(doc.body, { childList: true, subtree: true }); };
   doc.readyState === 'loading' ? doc.addEventListener('DOMContentLoaded', boot) : boot();
 
@@ -283,8 +305,8 @@
     toast(text, { icon: name = 'check', kind = 'ok', action, onAction, time = 4000 } = {}) {
       const host = $('.ui') || doc.body; let box = $('.ui-toasts'); if (!box) { box = el('div', 'ui-toasts'); box.setAttribute('role', 'status'); host.append(box); }
       const t = el('div', 'ui-toast'), i = icon(name); i.classList.add('ui-' + kind); t.append(i, el('b', '', text));
-      if (action) { const b = el('button', 'ui-txt', action); b.type = 'button'; b.onclick = () => { t.remove(); onAction?.(); }; t.append(b); } else t.style.paddingRight = '24px';
-      box.replaceChildren(t); if (time) setTimeout(() => t.remove(), time); return t;
+      if (action) { const b = el('button', 'ui-txt', action); b.type = 'button'; b.onclick = () => { leave(t); onAction?.(); }; t.append(b); } else t.style.paddingRight = '24px';
+      box.replaceChildren(t); if (time) setTimeout(() => leave(t), time); return t;
     },
     open: (id) => doc.getElementById(id)?.showModal(), close: (id) => doc.getElementById(id)?.close(),
     set: (node, value) => { const c = node.matches('.ui-count') ? node : $('.ui-count', node); if (c) setCount(c, value); else if (node.matches('[data-calendar]')) { node.dataset.value = value; delete node.dataset.view; calendar(node); } else if (node.matches('[data-phone]')) { node.ui.d = digits(value); node.ui.c = findCountry(node.ui.d, null); paintPhone(node); } else { const i = $('input', node); if (i) setInput(i, value); } },
