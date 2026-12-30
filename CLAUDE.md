@@ -6,7 +6,7 @@
 2. Бери разметку из `ELEMENTS.md` как есть. Не пиши свой вариант элемента, который там уже есть.
 3. Цвета и размеры бери из переменных `--ui-…`. Новых оттенков серого не вводи.
 4. Элемента нет? Собери из существующих по `RULES.md` и предложи владельцу добавить его в библиотеку: файл в `elements/`, стили в `src/ui.css`, затем `python3 tools/build.py`.
-5. `aoveeo-ui.css`, `index.html`, `ELEMENTS.md` собираются, руками не правь.
+5. `ui.css`, `index.html`, `ELEMENTS.md` собираются, руками не правь.
 6. В React и Vue разметка та же. Состояние, которым управляет сам фреймворк, храни в нём и не ставь `data-one`, `data-press`: тогда библиотека его не трогает. Элементам с `data-secret`, `data-code`, `data-phone`, `data-calendar`, `data-keypad` знаки рисует скрипт, поэтому не рисуй содержимое сам.
 7. События: `ui:change`, `ui:back`, `ui:done`, `ui:refresh`, `ui:search`, `ui:cookie`. Данные в `event.detail`.
 8. Из кода: `UI.toast(текст, {action, onAction})`, `UI.open(id)`, `UI.close(id)`, `UI.set(элемент, значение)`, `UI.cookie()`.

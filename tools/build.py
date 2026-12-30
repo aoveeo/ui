@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Собирает библиотеку: python3 tools/build.py
-src/ui.css + icons/ + fonts/ -> aoveeo-ui.css
+src/ui.css + icons/ + fonts/ -> ui.css
 elements/ -> index.html (витрина) и ELEMENTS.md (справочник для разработчика и для Claude)"""
 import glob, html, os, re, urllib.parse
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -18,8 +18,8 @@ def uri(p):
 names = sorted(os.path.basename(p)[:-4] for p in glob.glob('icons/*.svg') if not p.endswith('-fill.svg'))
 icons = '.ui{--ui-check:%s;--ui-x:%s;--ui-out:%s;--ui-pic:%s}\n' % tuple(uri(f'icons/{n}.svg') for n in ('check', 'close', 'link', 'image'))
 icons += '\n'.join(f'.ui-i[data-i={n}]{{--i:{uri(f"icons/{n}.svg")}' + (f';--f:{uri(f"icons/{n}-fill.svg")}' if os.path.exists(f'icons/{n}-fill.svg') else '') + '}' for n in names)
-css = rd('src/ui.css').replace('@@FONTS@@', fonts).replace('@@ICONS@@', icons).replace('Исходник стилей. Готовый файл aoveeo-ui.css собирает tools/build.py', 'Собрано из src/ui.css, icons/ и fonts/ командой python3 tools/build.py. Меняйте src/ui.css')
-wr('aoveeo-ui.css', css)
+css = rd('src/ui.css').replace('@@FONTS@@', fonts).replace('@@ICONS@@', icons).replace('Исходник стилей. Готовый файл ui.css собирает tools/build.py', 'Собрано из src/ui.css, icons/ и fonts/ командой python3 tools/build.py. Меняйте src/ui.css')
+wr('ui.css', css)
 
 items = []
 for p in sorted(glob.glob('elements/*.html')):
@@ -47,7 +47,7 @@ wr('index.html', f'''<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>aoveeo-ui: библиотека элементов</title>
-<link rel="stylesheet" href="aoveeo-ui.css"><script defer src="aoveeo-ui.js"></script>
+<link rel="stylesheet" href="ui.css"><script defer src="ui.js"></script>
 <style>
 /* только для этой витрины */
 html{{background:#000;scroll-behavior:smooth;scroll-padding-top:24px}}body{{margin:0}}main{{padding-block:48px 96px}}

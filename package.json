@@ -2,11 +2,11 @@
   "name": "aoveeo-ui",
   "version": "1.0.0",
   "description": "Библиотека элементов интерфейса: 66 элементов, чёрный фон, капсулы, русский язык",
-  "main": "aoveeo-ui.js",
-  "style": "aoveeo-ui.css",
+  "main": "ui.js",
+  "style": "ui.css",
   "exports": {
-    ".": "./aoveeo-ui.js",
-    "./aoveeo-ui.css": "./aoveeo-ui.css",
+    ".": "./ui.js",
+    "./ui.css": "./ui.css",
     "./tokens.json": "./tokens.json",
     "./package.json": "./package.json"
   },
@@ -16,8 +16,8 @@
     "url": "https://github.com/aoveeo/ui.git"
   },
   "files": [
-    "aoveeo-ui.css",
-    "aoveeo-ui.js",
+    "ui.css",
+    "ui.js",
     "fonts",
     "img",
     "tokens.json",
